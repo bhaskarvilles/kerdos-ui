@@ -1,0 +1,7 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Hexagonal frame -->
+  <path d="M32 4L54.8564 16V48L32 60L9.14359 48V16L32 4Z" stroke="#e8c97e" stroke-width="2" fill="none"/>
+  
+  <!-- K monogram -->
+  <path d="M24 20V44M24 32L38 20M24 32L38 44" stroke="#e8c97e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

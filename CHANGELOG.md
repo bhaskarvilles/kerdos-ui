@@ -1,0 +1,93 @@
+# Changelog
+
+All notable changes to Kerdos UI will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-05-14
+
+### Added
+
+#### Foundation Components
+- **Button** - Versatile button with 6 variants (default, secondary, outline, ghost, destructive, link) and 4 sizes
+- **Badge** - Status indicators with 4 variants
+- **Card** - Container component with Header, Title, Description, Content, and Footer sub-components
+- **Input** - Text input with ghost variant
+- **Textarea** - Multi-line text input
+- **Label** - Form label with accessibility support
+- **Checkbox** - Checkbox with indeterminate state
+- **Switch** - Toggle switch for boolean states
+- **Progress** - Progress bar with success, warning, and destructive variants
+- **Separator** - Visual divider (horizontal/vertical)
+- **Skeleton** - Loading placeholder with pulse animation
+- **Spinner** - Loading spinner with 4 sizes
+- **Alert** - Contextual feedback with Title and Description sub-components
+- **Avatar** - User profile image with Image and Fallback sub-components
+- **Dialog** - Modal dialog with Header, Title, Description, Content, and Footer
+- **Tabs** - Tabbed interface with List, Trigger, and Content
+- **Tooltip** - Contextual information on hover
+
+#### Advanced Components
+- **ThemeToggle** - Animated light/dark mode toggle button
+- **CopyButton** - Clipboard copy with visual feedback
+
+#### Theming System
+- **KerdosProvider** - Global theme context provider
+- **useKerdosTheme** - Hook for theme access and control
+- **5 Built-in Themes**:
+  - Kerdos (default) - Deep slate/indigo
+  - Obsidian - Pure black, high-contrast
+  - Aurelius - Warm gold/amber
+  - Helios - Electric cyan/teal
+  - Verdant - Emerald/sage
+- **Dark Mode** - All themes support light/dark modes
+- **createKerdosTheme** - Utility for custom theme creation
+
+#### Utilities & Hooks
+- **cn()** - Tailwind class merger with conflict resolution
+- **useClipboard** - Clipboard operations with timeout
+- **useDebounce** - Value debouncing
+- **useMediaQuery** - Responsive media query matching
+- **useMounted** - Component mount state
+- **useToggle** - Boolean state management
+- 20+ utility functions (formatBytes, formatNumber, clamp, etc.)
+
+#### Design Tokens
+- Complete CSS custom properties system
+- Color tokens for all themes
+- Spacing, radius, font size, shadow, and z-index scales
+- TypeScript types for all tokens
+
+#### Documentation
+- Next.js documentation site with component showcase
+- Interactive theme switcher
+- Component examples and variants
+- Responsive design
+
+#### Infrastructure
+- Turborepo monorepo setup
+- pnpm workspace configuration
+- GitHub Actions CI/CD
+- Automated GitHub Pages deployment
+- Automated npm publishing
+- Changesets for version management
+- ESLint and Prettier configuration
+
+#### Brand Assets
+- Hexagonal K logo mark
+- Full logo with wordmark
+- Dark mode logo variant
+- Favicon
+- Open Graph image
+
+### Documentation
+- Comprehensive README with feature comparison
+- Setup guide (SETUP.md)
+- Contributing guidelines (CONTRIBUTING.md)
+- MIT License
+
+[unreleased]: https://github.com/yourusername/kerdos-ui/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/yourusername/kerdos-ui/releases/tag/v0.1.0

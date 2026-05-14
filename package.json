@@ -1,0 +1,53 @@
+{
+  "name": "kerdos-ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Advantage Stack — UI for teams that ship the future",
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "design-system",
+    "tailwind",
+    "radix-ui"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/kerdos-ui.git"
+  },
+  "license": "MIT",
+  "author": "Your Name",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "turbo build",
+    "dev": "turbo dev",
+    "lint": "turbo lint",
+    "test": "turbo test",
+    "type-check": "turbo type-check",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,md,json}\"",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "turbo build --filter=@kerdosui/react && changeset publish",
+    "clean": "rm -rf node_modules packages/*/node_modules apps/*/node_modules packages/*/dist apps/*/out apps/*/.next"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.0",
+    "@types/node": "^20.19.41",
+    "prettier": "^3.8.3",
+    "prettier-plugin-tailwindcss": "^0.5.14",
+    "turbo": "^1.13.4",
+    "typescript": "^5.9.3"
+  },
+  "packageManager": "pnpm@8.15.1",
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "dependencies": {
+    "universal-mcp-gateway-sdk": "^0.1.2"
+  }
+}

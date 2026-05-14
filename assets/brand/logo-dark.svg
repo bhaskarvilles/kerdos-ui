@@ -1,0 +1,8 @@
+<svg width="200" height="64" viewBox="0 0 200 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Hexagonal K mark (light version for dark backgrounds) -->
+  <path d="M32 4L54.8564 16V48L32 60L9.14359 48V16L32 4Z" stroke="#e8c97e" stroke-width="2" fill="none"/>
+  <path d="M24 20V44M24 32L38 20M24 32L38 44" stroke="#e8c97e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Kerdos UI text (light) -->
+  <text x="70" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#f0ede8">Kerdos UI</text>
+</svg>
