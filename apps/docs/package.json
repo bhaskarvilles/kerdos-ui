@@ -12,7 +12,7 @@
     "@kerdosui/react": "workspace:*",
     "@kerdosui/tokens": "workspace:*",
     "lucide-react": "^0.309.0",
-    "next": "15.0.3",
+    "next": "15.5.21",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
