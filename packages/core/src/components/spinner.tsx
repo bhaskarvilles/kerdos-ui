@@ -29,15 +29,10 @@ export interface SpinnerProps
  * <Spinner size="lg" variant="secondary" />
  * ```
  */
-export function Spinner({
-  className,
-  size,
-  variant,
-  label = 'Loading',
-  ...props
-}: SpinnerProps) {
-  return (
+export const Spinner = React.forwardRef<HTMLDivElement, SpinnerProps>(
+  ({ className, size, variant, label = 'Loading', ...props }, ref) => (
     <div
+      ref={ref}
       role="status"
       aria-label={label}
       className={cn(spinnerVariants({ size, variant }), className)}
@@ -46,6 +41,7 @@ export function Spinner({
       <span className="sr-only">{label}</span>
     </div>
   )
-}
+)
+Spinner.displayName = 'Spinner'
 
 export { spinnerVariants }

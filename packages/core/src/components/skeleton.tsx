@@ -23,13 +23,15 @@ export interface SkeletonProps
  * <Skeleton className="h-4 w-[250px]" variant="text" />
  * ```
  */
-export function Skeleton({ className, variant, ...props }: SkeletonProps) {
-  return (
+export const Skeleton = React.forwardRef<HTMLDivElement, SkeletonProps>(
+  ({ className, variant, ...props }, ref) => (
     <div
+      ref={ref}
       className={cn(skeletonVariants({ variant }), className)}
       {...props}
     />
   )
-}
+)
+Skeleton.displayName = 'Skeleton'
 
 export { skeletonVariants }

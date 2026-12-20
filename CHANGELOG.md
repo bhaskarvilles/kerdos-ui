@@ -89,5 +89,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Contributing guidelines (CONTRIBUTING.md)
 - MIT License
 
-[unreleased]: https://github.com/yourusername/kerdos-ui/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/yourusername/kerdos-ui/releases/tag/v0.1.0
+[unreleased]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/bhaskarvilles/kerdos-ui/releases/tag/v0.1.0

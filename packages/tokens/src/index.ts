@@ -197,40 +197,73 @@ export type ShadowToken = keyof typeof shadows
 export type ZIndexToken = keyof typeof zIndices
 
 /**
- * Generate CSS custom properties for a theme
+ * Convert a hex color (#rgb or #rrggbb) to bare HSL channels ("H S% L%").
+ * Kerdos CSS variables store channels so Tailwind can apply opacity
+ * modifiers through `hsl(var(--primary) / 0.5)`.
+ * Returns the input unchanged if it is not a hex color.
  */
-export function generateThemeCSS(
-  themeName: ThemeName,
-  isDark: boolean = true
-): string {
-  const theme = colors[themeName]
-  const selector = isDark ? `.theme-${themeName}.dark` : `.theme-${themeName}`
+export function hexToHsl(value: string): string {
+  const match = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(value.trim())
+  if (!match) return value
+  let hex = match[1]
+  if (hex.length === 3) {
+    hex = hex
+      .split('')
+      .map((c) => c + c)
+      .join('')
+  }
+  const r = parseInt(hex.slice(0, 2), 16) / 255
+  const g = parseInt(hex.slice(2, 4), 16) / 255
+  const b = parseInt(hex.slice(4, 6), 16) / 255
+  const max = Math.max(r, g, b)
+  const min = Math.min(r, g, b)
+  const l = (max + min) / 2
+  const d = max - min
+  let h = 0
+  let s = 0
+  if (d !== 0) {
+    s = d / (1 - Math.abs(2 * l - 1))
+    if (max === r) h = ((g - b) / d) % 6
+    else if (max === g) h = (b - r) / d + 2
+    else h = (r - g) / d + 4
+    h *= 60
+    if (h < 0) h += 360
+  }
+  return `${Math.round(h)} ${Math.round(s * 100)}% ${Math.round(l * 100)}%`
+}
 
-  const cssVars = Object.entries(theme)
-    .map(([key, value]) => `  --${key}: ${value};`)
+/**
+ * Generate CSS custom properties for a theme (dark palette).
+ * The default `kerdos` theme has no class of its own, so its dark palette
+ * is emitted under `.dark`.
+ */
+export function generateThemeCSS(themeName: ThemeName): string {
+  const selector =
+    themeName === 'kerdos' ? '.dark' : `.theme-${themeName}.dark`
+  const cssVars = Object.entries(colors[themeName])
+    .map(([key, value]) => `  --${key}: ${hexToHsl(value)};`)
     .join('\n')
-
   return `${selector} {\n${cssVars}\n}`
 }
 
 /**
- * Create a custom theme from color overrides
+ * Create custom theme CSS variables from overrides.
+ * Hex colors are converted to HSL channels; other values (such as
+ * `radius`) pass through unchanged. Apply the result as inline style or
+ * inside a CSS rule.
+ *
+ * @example
+ * createKerdosTheme({ primary: '#6366f1', radius: '0.75rem' })
+ * // { '--primary': '239 84% 67%', '--radius': '0.75rem' }
  */
-export function createKerdosTheme(overrides: {
-  primary?: string
-  background?: string
-  foreground?: string
-  radius?: string
-  [key: string]: string | undefined
-}): Record<string, string> {
-  const base = colors.kerdos
-  const customVars: Record<string, string> = {}
-
-  Object.entries(overrides).forEach(([key, value]) => {
-    if (value) {
-      customVars[`--${key}`] = value
-    }
-  })
-
-  return customVars
+export function createKerdosTheme(
+  overrides: Partial<Record<ColorToken | 'radius', string>> &
+    Record<string, string | undefined>
+): Record<string, string> {
+  const vars: Record<string, string> = {}
+  for (const [key, value] of Object.entries(overrides)) {
+    if (value === undefined) continue
+    vars[`--${key}`] = key === 'radius' ? value : hexToHsl(value)
+  }
+  return vars
 }

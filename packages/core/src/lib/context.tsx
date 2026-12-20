@@ -6,8 +6,18 @@
 'use client'
 
 import * as React from 'react'
+import { colors, type ThemeName } from '@kerdosui/tokens'
 
-export type ThemeName = 'kerdos' | 'obsidian' | 'aurelius' | 'helios' | 'verdant'
+const THEME_NAMES = Object.keys(colors) as ThemeName[]
+
+function isThemeName(value: unknown): value is ThemeName {
+  return typeof value === 'string' && (THEME_NAMES as string[]).includes(value)
+}
+
+function isThemeMode(value: unknown): value is ThemeMode {
+  return value === 'light' || value === 'dark' || value === 'system'
+}
+
 export type ThemeMode = 'light' | 'dark' | 'system'
 
 export interface KerdosTheme {
@@ -86,75 +96,64 @@ export function KerdosProvider({
 }: KerdosProviderProps) {
   const [theme, setThemeState] = React.useState<ThemeName>(defaultTheme)
   const [mode, setModeState] = React.useState<ThemeMode>(defaultMode)
-  const [resolvedMode, setResolvedMode] = React.useState<'light' | 'dark'>(
-    'dark'
-  )
+  const [systemDark, setSystemDark] = React.useState(true)
+  // Becomes true once stored preferences and the system preference are read.
+  // DOM updates and persistence wait for it so the defaults never overwrite
+  // what ThemeScript already applied before hydration.
+  const [ready, setReady] = React.useState(false)
 
-  // Load theme from storage on mount
+  const resolvedMode: 'light' | 'dark' =
+    mode === 'system' ? (systemDark ? 'dark' : 'light') : mode
+
+  // Load stored preferences and the system preference on mount
   React.useEffect(() => {
-    if (disableStorage) return
-
-    try {
-      const stored = localStorage.getItem(storageKey)
-      if (stored) {
-        const { theme: storedTheme, mode: storedMode } = JSON.parse(stored)
-        if (storedTheme) setThemeState(storedTheme)
-        if (storedMode) setModeState(storedMode)
+    if (!disableStorage) {
+      try {
+        const stored = localStorage.getItem(storageKey)
+        if (stored) {
+          const parsed = JSON.parse(stored)
+          if (isThemeName(parsed?.theme)) setThemeState(parsed.theme)
+          if (isThemeMode(parsed?.mode)) setModeState(parsed.mode)
+        }
+      } catch (error) {
+        console.error('Failed to load Kerdos theme from storage:', error)
       }
-    } catch (error) {
-      console.error('Failed to load Kerdos theme from storage:', error)
     }
+    setSystemDark(window.matchMedia('(prefers-color-scheme: dark)').matches)
+    setReady(true)
   }, [storageKey, disableStorage])
 
-  // Resolve system theme
+  // Follow system preference changes
   React.useEffect(() => {
-    if (mode !== 'system') {
-      setResolvedMode(mode)
-      return
-    }
-
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
-    setResolvedMode(mediaQuery.matches ? 'dark' : 'light')
-
-    const handler = (e: MediaQueryListEvent) => {
-      setResolvedMode(e.matches ? 'dark' : 'light')
-    }
-
+    const handler = (e: MediaQueryListEvent) => setSystemDark(e.matches)
     mediaQuery.addEventListener('change', handler)
     return () => mediaQuery.removeEventListener('change', handler)
-  }, [mode])
+  }, [])
 
   // Apply theme classes to document
   React.useEffect(() => {
+    if (!ready) return
     const root = document.documentElement
     root.classList.remove('light', 'dark')
     root.classList.add(resolvedMode)
 
-    // Remove all theme classes
-    root.classList.remove(
-      'theme-kerdos',
-      'theme-obsidian',
-      'theme-aurelius',
-      'theme-helios',
-      'theme-verdant'
-    )
-
-    // Add current theme class (except for default kerdos)
+    THEME_NAMES.forEach((name) => root.classList.remove(`theme-${name}`))
+    // The default kerdos theme uses the base variables, so it has no class
     if (theme !== 'kerdos') {
       root.classList.add(`theme-${theme}`)
     }
-  }, [theme, resolvedMode])
+  }, [ready, theme, resolvedMode])
 
   // Persist theme to storage
   React.useEffect(() => {
-    if (disableStorage) return
-
+    if (!ready || disableStorage) return
     try {
       localStorage.setItem(storageKey, JSON.stringify({ theme, mode }))
     } catch (error) {
       console.error('Failed to save Kerdos theme to storage:', error)
     }
-  }, [theme, mode, storageKey, disableStorage])
+  }, [ready, theme, mode, storageKey, disableStorage])
 
   const setTheme = React.useCallback((newTheme: ThemeName) => {
     setThemeState(newTheme)
@@ -207,4 +206,56 @@ export function useKerdosTheme(): KerdosTheme {
   }
 
   return context
+}
+
+export interface ThemeScriptProps {
+  /**
+   * Must match the `storageKey` of KerdosProvider
+   * @default 'kerdos-theme'
+   */
+  storageKey?: string
+  /**
+   * Must match the `defaultTheme` of KerdosProvider
+   * @default 'kerdos'
+   */
+  defaultTheme?: ThemeName
+  /**
+   * Must match the `defaultMode` of KerdosProvider
+   * @default 'system'
+   */
+  defaultMode?: ThemeMode
+}
+
+/**
+ * Blocking inline script that applies the saved theme before first paint,
+ * which prevents a flash of the wrong theme on server-rendered pages.
+ * Render it once inside `<head>` (or at the top of `<body>`).
+ *
+ * @example
+ * ```tsx
+ * <html suppressHydrationWarning>
+ *   <head>
+ *     <ThemeScript defaultMode="dark" />
+ *   </head>
+ *   <body>
+ *     <KerdosProvider defaultMode="dark">{children}</KerdosProvider>
+ *   </body>
+ * </html>
+ * ```
+ */
+export function ThemeScript({
+  storageKey = 'kerdos-theme',
+  defaultTheme = 'kerdos',
+  defaultMode = 'system',
+}: ThemeScriptProps) {
+  const config = JSON.stringify({
+    key: storageKey,
+    theme: defaultTheme,
+    mode: defaultMode,
+    themes: THEME_NAMES,
+  }).replace(/</g, '\\u003c')
+
+  const script = `(function(){try{var c=${config};var d=document.documentElement;var s=null;try{s=JSON.parse(localStorage.getItem(c.key)||'null')}catch(e){}var t=s&&c.themes.indexOf(s.theme)>-1?s.theme:c.theme;var m=s&&(s.mode==='light'||s.mode==='dark'||s.mode==='system')?s.mode:c.mode;var r=m==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):m;d.classList.remove('light','dark');d.classList.add(r);c.themes.forEach(function(n){d.classList.remove('theme-'+n)});if(t!=='kerdos')d.classList.add('theme-'+t)}catch(e){}})()`
+
+  return <script dangerouslySetInnerHTML={{ __html: script }} />
 }

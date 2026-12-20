@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
-import { KerdosProvider } from '@kerdosui/react'
+import { KerdosProvider, ThemeScript } from '@kerdosui/react'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'] })
@@ -8,9 +8,6 @@ const inter = Inter({ subsets: ['latin'] })
 export const metadata: Metadata = {
   title: 'Kerdos UI — The Advantage Stack',
   description: 'UI for teams that ship the future',
-  icons: {
-    icon: '/kerdos-ui/favicon.svg',
-  },
 }
 
 export default function RootLayout({
@@ -19,7 +16,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        <ThemeScript defaultMode="dark" />
+      </head>
       <body className={inter.className}>
         <KerdosProvider defaultTheme="kerdos" defaultMode="dark">
           {children}

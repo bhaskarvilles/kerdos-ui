@@ -145,7 +145,7 @@ pnpm build --filter=@kerdosui/react
 
 1. Push to `main` branch
 2. GitHub Actions automatically builds and deploys to GitHub Pages
-3. Site available at: `https://yourusername.github.io/kerdos-ui`
+3. Site available at: `https://ui.kerdos.in`
 
 **Setup Required:**
 - Enable GitHub Pages in repo settings

@@ -13,12 +13,14 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/kerdos-ui.git",
+    "url": "https://github.com/bhaskarvilles/kerdos-ui.git",
     "directory": "packages/core"
   },
   "license": "MIT",
-  "author": "Your Name",
-  "sideEffects": false,
+  "author": "Bhaskar Ram Alllam",
+  "sideEffects": [
+    "*.css"
+  ],
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -28,7 +30,7 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
     },
-    "./css": "../tokens/src/tokens.css"
+    "./css": "./dist/tokens.css"
   },
   "files": [
     "dist",
@@ -38,7 +40,8 @@
     "build": "tsup",
     "dev": "tsup --watch",
     "lint": "eslint src --ext .ts,.tsx",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "@kerdosui/tokens": "workspace:*",
@@ -58,12 +61,17 @@
     "tailwind-merge": "^2.2.0"
   },
   "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16",
     "@types/react": "^18.2.48",
     "@types/react-dom": "^18.2.18",
+    "jsdom": "^31.3.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "tsup": "^8.0.1",
-    "typescript": "^5.3.3"
+    "typescript": "^5.3.3",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "react": "^18.0.0",

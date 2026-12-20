@@ -27,7 +27,7 @@ function App() {
 
 ## Documentation
 
-Full documentation: https://yourusername.github.io/kerdos-ui
+Full documentation: https://ui.kerdos.in
 
 ## Components
 

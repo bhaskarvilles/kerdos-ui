@@ -1,6 +1,6 @@
 /**
  * Kerdos UI Utility Functions
- * Core utilities for className management and theme creation
+ * Core utilities for className management and common helpers
  */
 
 import { type ClassValue, clsx } from 'clsx'
@@ -13,43 +13,6 @@ import { twMerge } from 'tailwind-merge'
  */
 export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs))
-}
-
-/**
- * Create custom theme CSS variables
- * @param overrides - Theme property overrides
- * @returns CSS custom properties object
- */
-export function createKerdosTheme(overrides: {
-  primary?: string
-  background?: string
-  foreground?: string
-  card?: string
-  'card-foreground'?: string
-  'primary-foreground'?: string
-  secondary?: string
-  'secondary-foreground'?: string
-  muted?: string
-  'muted-foreground'?: string
-  accent?: string
-  'accent-foreground'?: string
-  destructive?: string
-  'destructive-foreground'?: string
-  border?: string
-  input?: string
-  ring?: string
-  radius?: string
-  [key: string]: string | undefined
-}): Record<string, string> {
-  const customVars: Record<string, string> = {}
-
-  Object.entries(overrides).forEach(([key, value]) => {
-    if (value !== undefined) {
-      customVars[`--${key}`] = value
-    }
-  })
-
-  return customVars
 }
 
 /**

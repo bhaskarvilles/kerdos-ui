@@ -39,7 +39,7 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <Button variant="outline" size="sm" asChild>
-              <a href="https://github.com/yourusername/kerdos-ui" target="_blank" rel="noopener noreferrer">
+              <a href="https://github.com/bhaskarvilles/kerdos-ui" target="_blank" rel="noopener noreferrer">
                 <Github className="h-4 w-4 mr-2" />
                 GitHub
               </a>
@@ -213,7 +213,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="container mx-auto px-4 py-12 text-center text-muted-foreground">
         <p className="mb-4">
-          <strong>Kerdos</strong> (κέρδος) — ancient Greek for "gain, profit, advantage"
+          <strong>Kerdos</strong> (κέρδος) — ancient Greek for &ldquo;gain, profit, advantage&rdquo;
         </p>
         <p className="text-sm">
           Built with ❤️ by the Kerdos UI team • MIT License

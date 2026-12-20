@@ -40,32 +40,40 @@ export interface CopyButtonProps extends Omit<ButtonProps, 'onClick'> {
  * <CopyButton value={code} variant="ghost" size="sm" />
  * ```
  */
-export function CopyButton({
-  value,
-  timeout = 2000,
-  copyIcon,
-  copiedIcon,
-  className,
-  variant = 'ghost',
-  size = 'icon',
-  ...props
-}: CopyButtonProps) {
-  const { copied, copy } = useClipboard({ timeout })
-
-  return (
-    <Button
-      variant={variant}
-      size={size}
-      className={cn('relative', className)}
-      onClick={() => copy(value)}
-      {...props}
-    >
-      {copied ? (
-        copiedIcon || <Check className="h-4 w-4" />
-      ) : (
-        copyIcon || <Copy className="h-4 w-4" />
-      )}
-      <span className="sr-only">{copied ? 'Copied' : 'Copy to clipboard'}</span>
-    </Button>
-  )
-}
+export const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(
+  (
+    {
+      value,
+      timeout = 2000,
+      copyIcon,
+      copiedIcon,
+      className,
+      variant = 'ghost',
+      size = 'icon',
+      ...props
+    },
+    ref
+  ) => {
+    const { copied, copy } = useClipboard({ timeout })
+    return (
+      <Button
+        ref={ref}
+        variant={variant}
+        size={size}
+        className={cn('relative', className)}
+        onClick={() => copy(value)}
+        {...props}
+      >
+        {copied ? (
+          copiedIcon || <Check className="h-4 w-4" />
+        ) : (
+          copyIcon || <Copy className="h-4 w-4" />
+        )}
+        <span className="sr-only">
+          {copied ? 'Copied' : 'Copy to clipboard'}
+        </span>
+      </Button>
+    )
+  }
+)
+CopyButton.displayName = 'CopyButton'

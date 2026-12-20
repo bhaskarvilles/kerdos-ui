@@ -10,7 +10,7 @@ Be respectful, inclusive, and professional. We're building something great toget
 
 1. **Fork the repository**
    ```bash
-   gh repo fork yourusername/kerdos-ui
+   gh repo fork bhaskarvilles/kerdos-ui
    ```
 
 2. **Clone your fork**
@@ -164,9 +164,9 @@ When adding or modifying components:
 
 ## Questions?
 
-- Open a [Discussion](https://github.com/yourusername/kerdos-ui/discussions)
+- Open a [Discussion](https://github.com/bhaskarvilles/kerdos-ui/discussions)
 - Join our [Discord](https://discord.gg/kerdosui)
-- Check existing [Issues](https://github.com/yourusername/kerdos-ui/issues)
+- Check existing [Issues](https://github.com/bhaskarvilles/kerdos-ui/issues)
 
 ## License
 

@@ -8,7 +8,7 @@
 
   [![npm version](https://img.shields.io/npm/v/@kerdosui/react.svg)](https://www.npmjs.com/package/@kerdosui/react)
   [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-  [![GitHub stars](https://img.shields.io/github/stars/yourusername/kerdos-ui.svg)](https://github.com/yourusername/kerdos-ui/stargazers)
+  [![GitHub stars](https://img.shields.io/github/stars/bhaskarvilles/kerdos-ui.svg)](https://github.com/bhaskarvilles/kerdos-ui/stargazers)
 </div>
 
 ---
@@ -163,12 +163,12 @@ Object.entries(customTheme).forEach(([key, value]) => {
 
 ## 📚 Documentation
 
-Full documentation available at: **https://yourusername.github.io/kerdos-ui**
+Full documentation available at: **https://ui.kerdos.in**
 
-- [Getting Started](https://yourusername.github.io/kerdos-ui/docs/getting-started)
-- [Theming Guide](https://yourusername.github.io/kerdos-ui/docs/theming)
-- [Component API](https://yourusername.github.io/kerdos-ui/docs/components)
-- [CLI Reference](https://yourusername.github.io/kerdos-ui/docs/cli)
+- [Getting Started](https://ui.kerdos.in/docs/getting-started)
+- [Theming Guide](https://ui.kerdos.in/docs/theming)
+- [Component API](https://ui.kerdos.in/docs/components)
+- [CLI Reference](https://ui.kerdos.in/docs/cli)
 
 ## 🛠️ CLI Commands
 
@@ -214,7 +214,7 @@ We welcome contributions! Please see [CONTRIBUTING.md](./CONTRIBUTING.md) for gu
 
 ```bash
 # Clone the repo
-git clone https://github.com/yourusername/kerdos-ui.git
+git clone https://github.com/bhaskarvilles/kerdos-ui.git
 cd kerdos-ui
 
 # Install dependencies
@@ -232,7 +232,7 @@ pnpm test
 
 ## 📄 License
 
-MIT © [Your Name](https://github.com/yourusername)
+MIT © [Bhaskar Ram Alllam](https://github.com/bhaskarvilles)
 
 ---
 
@@ -241,8 +241,8 @@ MIT © [Your Name](https://github.com/yourusername)
   <p>Share your project with us! Tag <code>@kerdosui</code> or use <code>#kerdosui</code></p>
   <br />
   <p>
-    <a href="https://github.com/yourusername/kerdos-ui">GitHub</a> •
-    <a href="https://yourusername.github.io/kerdos-ui">Documentation</a> •
+    <a href="https://github.com/bhaskarvilles/kerdos-ui">GitHub</a> •
+    <a href="https://ui.kerdos.in">Documentation</a> •
     <a href="https://twitter.com/kerdosui">Twitter</a> •
     <a href="https://discord.gg/kerdosui">Discord</a>
   </p>

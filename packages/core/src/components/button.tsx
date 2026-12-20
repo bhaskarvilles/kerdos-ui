@@ -6,7 +6,7 @@
 'use client'
 
 import * as React from 'react'
-import { Slot } from '@radix-ui/react-slot'
+import { Slot, Slottable } from '@radix-ui/react-slot'
 import { type VariantProps } from 'class-variance-authority'
 import { cn } from '../lib/utils'
 import { buttonVariants } from '../lib/variants'
@@ -85,7 +85,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             />
           </svg>
         )}
-        {children}
+        <Slottable>{children}</Slottable>
       </Comp>
     )
   }
