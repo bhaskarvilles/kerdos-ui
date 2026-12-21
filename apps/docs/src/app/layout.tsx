@@ -1,28 +1,54 @@
-import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Geist, Geist_Mono } from 'next/font/google'
 import { KerdosProvider, ThemeScript } from '@kerdosui/react'
+import { SiteHeader } from '@/components/docs/site-header'
+import { SiteFooter } from '@/components/docs/site-footer'
+import { siteConfig } from '@/config/site'
+import { cn } from '@/lib/utils'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'] })
+const sans = Geist({ subsets: ['latin'], variable: '--font-sans' })
+const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono' })
 
 export const metadata: Metadata = {
-  title: 'Kerdos UI — The Advantage Stack',
-  description: 'UI for teams that ship the future',
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: 'Kerdos UI - The Advantage Stack',
+    template: '%s - Kerdos UI',
+  },
+  description: siteConfig.description,
+  keywords: ['react', 'ui', 'components', 'tailwind', 'radix ui', 'design system', 'kerdos'],
+  authors: [{ name: 'Bhaskar Ram Alllam', url: 'https://github.com/bhaskarvilles' }],
+  openGraph: {
+    type: 'website',
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title: 'Kerdos UI - The Advantage Stack',
+    description: siteConfig.description,
+  },
+  twitter: { card: 'summary_large_image', title: 'Kerdos UI', description: siteConfig.description },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0e1a' },
+  ],
+}
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <ThemeScript defaultMode="dark" />
       </head>
-      <body className={inter.className}>
+      <body className={cn(sans.variable, mono.variable, 'min-h-screen font-sans')}>
         <KerdosProvider defaultTheme="kerdos" defaultMode="dark">
-          {children}
+          <div className="relative flex min-h-screen flex-col">
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+            <SiteFooter />
+          </div>
         </KerdosProvider>
       </body>
     </html>

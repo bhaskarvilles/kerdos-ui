@@ -1,0 +1,16 @@
+import { foundation } from './foundation'
+import type { ComponentCategory, ComponentDoc } from './types'
+
+export type { ComponentDoc } from './types'
+
+export const components: ComponentDoc[] = [...foundation].sort((a, b) =>
+  a.title.localeCompare(b.title)
+)
+
+export function getComponent(slug: string) {
+  return components.find((c) => c.slug === slug)
+}
+
+export function getComponentsByCategory(category: ComponentCategory) {
+  return components.filter((c) => c.category === category)
+}

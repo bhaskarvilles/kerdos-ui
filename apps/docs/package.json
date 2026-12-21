@@ -12,10 +12,14 @@
   "dependencies": {
     "@kerdosui/react": "workspace:*",
     "@kerdosui/tokens": "workspace:*",
+    "clsx": "^2.1.0",
     "lucide-react": "^0.309.0",
     "next": "15.5.31",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "server-only": "^0.0.1",
+    "shiki": "^4.6.1",
+    "tailwind-merge": "^2.2.0"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

@@ -1,5 +1,4 @@
-@import '@kerdosui/tokens/css';
-
+@import '@kerdosui/react/css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,7 +7,30 @@
   * {
     @apply border-border;
   }
-  body {
-    @apply bg-background text-foreground;
+  html {
+    scroll-padding-top: 5rem;
   }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+  ::selection {
+    @apply bg-primary/25;
+  }
+}
+
+/* Shiki: swap between the light and dark token colors with the .dark class */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+  background-color: transparent !important;
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+.shiki code {
+  display: grid;
+  font-size: 0.8125rem;
+  line-height: 1.7;
 }

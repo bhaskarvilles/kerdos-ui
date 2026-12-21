@@ -1,224 +1,104 @@
-'use client'
+import Link from 'next/link'
+import { ArrowRight, Bot, Moon, Palette, ShieldCheck, Sparkles, Zap } from 'lucide-react'
+import { Badge, Button } from '@kerdosui/react'
+import { InstallTabs } from '@/components/docs/install-tabs'
+import { installCommands } from '@/lib/install-commands'
+import { components } from '@/registry'
+import CardDemo from '@/examples/card-demo'
+import TabsDemo from '@/examples/tabs-demo'
+import AlertVariants from '@/examples/alert-variants'
+import ButtonVariants from '@/examples/button-variants'
+import BadgeDemo from '@/examples/badge-demo'
+import SwitchDemo from '@/examples/switch-demo'
+import ProgressVariants from '@/examples/progress-variants'
+import CommandDemo from '@/examples/command-demo'
 
-import {
-  Button,
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-  Badge,
-  ThemeToggle,
-  Tabs,
-  TabsList,
-  TabsTrigger,
-  TabsContent,
-  Alert,
-  AlertTitle,
-  AlertDescription,
-  Progress,
-  Separator,
-} from '@kerdosui/react'
-import { Github, Sparkles, Zap, Palette, Code2, Package } from 'lucide-react'
+const features = [
+  { icon: Palette, title: 'Five themes', body: 'Kerdos, Obsidian, Aurelius, Helios and Verdant. Each has light and dark variants driven by CSS variables.' },
+  { icon: Moon, title: 'Dark mode first', body: 'A provider, a toggle and a pre-paint script. No flash of the wrong theme on server-rendered pages.' },
+  { icon: ShieldCheck, title: 'Accessible', body: 'Radix UI primitives give you focus management, keyboard navigation and ARIA out of the box.' },
+  { icon: Zap, title: 'Tailwind native', body: 'Plain utility classes and CVA variants. Override anything with className; conflicts resolve with tailwind-merge.' },
+  { icon: Bot, title: 'Built for AI products', body: 'Chat, prompt input, streaming text and code blocks for the interfaces teams ship today.' },
+  { icon: Sparkles, title: 'Typed end to end', body: 'Strict TypeScript, forwardRef on every component and exported variant helpers for extension.' },
+]
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
-      {/* Header */}
-      <header className="border-b border-border/40 backdrop-blur-sm sticky top-0 z-50 bg-background/80">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-              <span className="text-2xl font-bold text-primary">K</span>
-            </div>
-            <div>
-              <h1 className="text-xl font-bold">Kerdos UI</h1>
-              <p className="text-xs text-muted-foreground">The Advantage Stack</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <Button variant="outline" size="sm" asChild>
-              <a href="https://github.com/bhaskarvilles/kerdos-ui" target="_blank" rel="noopener noreferrer">
-                <Github className="h-4 w-4 mr-2" />
-                GitHub
-              </a>
-            </Button>
-          </div>
-        </div>
-      </header>
-
-      {/* Hero */}
-      <section className="container mx-auto px-4 py-24 text-center">
-        <Badge className="mb-4">v0.1.0 — Now Available</Badge>
-        <h2 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+    <div>
+      <section className="mx-auto flex max-w-[980px] flex-col items-center gap-6 px-4 pb-10 pt-16 text-center md:pt-24">
+        <Link href="/docs/components" className="inline-flex items-center gap-2 rounded-full border bg-muted/50 px-4 py-1.5 text-sm hover:bg-muted">
+          <Badge className="px-1.5 py-0">New</Badge>
+          {components.length} components and growing
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
+        <h1 className="text-balance text-4xl font-bold tracking-tight sm:text-5xl md:text-7xl">
           The Advantage Stack
-        </h2>
-        <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-          UI for teams that ship the future. Built on Radix UI and Tailwind CSS.
+        </h1>
+        <p className="max-w-[640px] text-balance text-lg text-muted-foreground md:text-xl">
+          Accessible, themeable React components built on Radix UI and Tailwind CSS. UI for teams
+          that ship the future.
         </p>
-        <div className="flex flex-wrap gap-4 justify-center mb-12">
-          <Button size="lg">
-            <Code2 className="mr-2 h-5 w-5" />
-            Get Started
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <Button size="lg" asChild>
+            <Link href="/docs">Get Started</Link>
           </Button>
-          <Button size="lg" variant="outline">
-            <Package className="mr-2 h-5 w-5" />
-            Browse Components
+          <Button size="lg" variant="outline" asChild>
+            <Link href="/docs/components">Browse components</Link>
           </Button>
         </div>
-        
-        {/* Install Command */}
-        <Card className="max-w-2xl mx-auto">
-          <CardContent className="p-6">
-            <code className="text-sm">npm install @kerdosui/react</code>
-          </CardContent>
-        </Card>
-      </section>
-
-      {/* Features */}
-      <section className="container mx-auto px-4 py-16">
-        <h3 className="text-3xl font-bold text-center mb-12">Why Kerdos UI?</h3>
-        <div className="grid md:grid-cols-3 gap-6">
-          <Card>
-            <CardHeader>
-              <Sparkles className="h-8 w-8 text-primary mb-2" />
-              <CardTitle>60+ Components</CardTitle>
-              <CardDescription>
-                From basics to advanced. DataTable, RichTextEditor, CommandPalette, and more.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-          
-          <Card>
-            <CardHeader>
-              <Palette className="h-8 w-8 text-primary mb-2" />
-              <CardTitle>5 Built-in Themes</CardTitle>
-              <CardDescription>
-                Kerdos, Obsidian, Aurelius, Helios, Verdant. All with dark mode.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-          
-          <Card>
-            <CardHeader>
-              <Zap className="h-8 w-8 text-primary mb-2" />
-              <CardTitle>AI-Ready</CardTitle>
-              <CardDescription>
-                Components designed for AI interfaces. ChatBubble, PromptInput, StreamingText.
-              </CardDescription>
-            </CardHeader>
-          </Card>
+        <div className="w-full max-w-md text-left">
+          <InstallTabs commands={installCommands('@kerdosui/react')} />
         </div>
       </section>
 
-      {/* Component Showcase */}
-      <section className="container mx-auto px-4 py-16">
-        <h3 className="text-3xl font-bold text-center mb-12">Component Showcase</h3>
-        
-        <Tabs defaultValue="buttons" className="max-w-4xl mx-auto">
-          <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="buttons">Buttons</TabsTrigger>
-            <TabsTrigger value="cards">Cards</TabsTrigger>
-            <TabsTrigger value="alerts">Alerts</TabsTrigger>
-            <TabsTrigger value="progress">Progress</TabsTrigger>
-          </TabsList>
-          
-          <TabsContent value="buttons" className="space-y-4">
-            <Card>
-              <CardHeader>
-                <CardTitle>Button Variants</CardTitle>
-              </CardHeader>
-              <CardContent className="flex flex-wrap gap-2">
-                <Button>Default</Button>
-                <Button variant="secondary">Secondary</Button>
-                <Button variant="outline">Outline</Button>
-                <Button variant="ghost">Ghost</Button>
-                <Button variant="destructive">Destructive</Button>
-                <Button variant="link">Link</Button>
-              </CardContent>
-            </Card>
-          </TabsContent>
-          
-          <TabsContent value="cards" className="space-y-4">
-            <div className="grid md:grid-cols-2 gap-4">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Default Card</CardTitle>
-                  <CardDescription>Standard card with shadow</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground">
-                    This is a default card component with header and content.
-                  </p>
-                </CardContent>
-              </Card>
-              
-              <Card variant="glass">
-                <CardHeader>
-                  <CardTitle>Glass Card</CardTitle>
-                  <CardDescription>Frosted glass effect</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground">
-                    This card has a glassmorphism effect with backdrop blur.
-                  </p>
-                </CardContent>
-              </Card>
+      <section aria-label="Component previews" className="mx-auto max-w-[1400px] px-4 pb-16 md:px-6">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="flex min-h-[280px] items-center justify-center rounded-xl border bg-card/50 p-6">
+            <CardDemo />
+          </div>
+          <div className="flex min-h-[280px] items-center justify-center rounded-xl border bg-card/50 p-6">
+            <div className="w-full max-w-xs space-y-6">
+              <BadgeDemo />
+              <SwitchDemo />
+              <ProgressVariants />
             </div>
-          </TabsContent>
-          
-          <TabsContent value="alerts" className="space-y-4">
-            <Alert>
-              <AlertTitle>Default Alert</AlertTitle>
-              <AlertDescription>
-                This is a default alert with informational content.
-              </AlertDescription>
-            </Alert>
-            
-            <Alert variant="destructive">
-              <AlertTitle>Error Alert</AlertTitle>
-              <AlertDescription>
-                Something went wrong. Please try again.
-              </AlertDescription>
-            </Alert>
-          </TabsContent>
-          
-          <TabsContent value="progress" className="space-y-4">
-            <Card>
-              <CardHeader>
-                <CardTitle>Progress Indicators</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div>
-                  <p className="text-sm mb-2">Default Progress</p>
-                  <Progress value={60} />
-                </div>
-                <div>
-                  <p className="text-sm mb-2">Success Progress</p>
-                  <Progress value={80} variant="success" />
-                </div>
-                <div>
-                  <p className="text-sm mb-2">Warning Progress</p>
-                  <Progress value={40} variant="warning" />
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
-        </Tabs>
+          </div>
+          <div className="flex min-h-[280px] items-center justify-center rounded-xl border bg-card/50 p-6 md:col-span-2 lg:col-span-1">
+            <CommandDemo />
+          </div>
+          <div className="flex min-h-[280px] items-center justify-center rounded-xl border bg-card/50 p-6">
+            <TabsDemo />
+          </div>
+          <div className="flex min-h-[280px] items-center justify-center rounded-xl border bg-card/50 p-6">
+            <AlertVariants />
+          </div>
+          <div className="flex min-h-[280px] items-center justify-center rounded-xl border bg-card/50 p-6">
+            <ButtonVariants />
+          </div>
+        </div>
       </section>
 
-      <Separator className="my-16" />
+      <section className="border-y bg-muted/30">
+        <div className="mx-auto grid max-w-[1400px] gap-8 px-4 py-16 sm:grid-cols-2 md:px-6 lg:grid-cols-3">
+          {features.map(({ icon: Icon, title, body }) => (
+            <div key={title} className="space-y-2">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <Icon className="h-5 w-5" />
+              </div>
+              <h3 className="font-semibold">{title}</h3>
+              <p className="text-sm leading-6 text-muted-foreground">{body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      {/* Footer */}
-      <footer className="container mx-auto px-4 py-12 text-center text-muted-foreground">
-        <p className="mb-4">
-          <strong>Kerdos</strong> (κέρδος) — ancient Greek for &ldquo;gain, profit, advantage&rdquo;
-        </p>
-        <p className="text-sm">
-          Built with ❤️ by the Kerdos UI team • MIT License
-        </p>
-      </footer>
+      <section className="mx-auto flex max-w-[980px] flex-col items-center gap-4 px-4 py-20 text-center">
+        <h2 className="text-3xl font-bold tracking-tight">Start building</h2>
+        <p className="text-muted-foreground">Install the package, add the Tailwind preset and wrap your app. It takes about two minutes.</p>
+        <Button size="lg" asChild>
+          <Link href="/docs/installation">Read the installation guide</Link>
+        </Button>
+      </section>
     </div>
   )
 }
