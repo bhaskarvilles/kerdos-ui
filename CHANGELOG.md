@@ -5,6 +5,22 @@ All notable changes to Kerdos UI will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- `Command` and `CommandDialog` (cmdk) components
+- Tailwind preset at `@kerdosui/react/tailwind`
+- `popover` and `popover-foreground` color tokens
+- `ThemeScript` to apply the saved theme before first paint
+- `hexToHsl` and a corrected `createKerdosTheme` in `@kerdosui/tokens`
+- Documentation site at https://ui.kerdos.in with live previews for every component
+
+### Fixed
+- Theme colors are stored as HSL channels so opacity utilities work
+- `Button` with `asChild` no longer throws
+- `forwardRef` on Badge, Skeleton, Spinner, CopyButton and ThemeToggle
+- Theme CSS is exported from `@kerdosui/react/css`
+
 ## [Unreleased]
 
 ## [0.1.0] - 2026-05-14
@@ -89,5 +105,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Contributing guidelines (CONTRIBUTING.md)
 - MIT License
 
-[unreleased]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.1.0...HEAD
+[unreleased]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/bhaskarvilles/kerdos-ui/releases/tag/v0.1.0
