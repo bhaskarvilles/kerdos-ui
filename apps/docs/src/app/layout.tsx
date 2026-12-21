@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
-import { KerdosProvider, ThemeScript } from '@kerdosui/react'
+import { KerdosProvider, ThemeScript, Toaster } from '@kerdosui/react'
 import { SiteHeader } from '@/components/docs/site-header'
 import { SiteFooter } from '@/components/docs/site-footer'
 import { siteConfig } from '@/config/site'
@@ -48,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <SiteHeader />
             <main className="flex-1">{children}</main>
             <SiteFooter />
+            <Toaster />
           </div>
         </KerdosProvider>
       </body>

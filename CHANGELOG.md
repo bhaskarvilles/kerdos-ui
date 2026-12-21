@@ -5,6 +5,17 @@ All notable changes to Kerdos UI will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- 21 components: Accordion, Alert Dialog, Aspect Ratio, Breadcrumb, Collapsible, Context Menu, Drawer, Dropdown Menu, Hover Card, Kbd, Pagination, Popover, Radio Group, Scroll Area, Select, Sheet, Slider, Sonner (`Toaster`, `toast`), Table, Toggle, Toggle Group
+- `@kerdosui/react/server` entry with `cn`, variants and token helpers that server components can call
+- Tests for the new components
+
+### Changed
+- Docs search matches substrings and ranks prefix matches first
+- The docs theme picker uses the Select component
+
 ## [0.2.0] - 2026-12-22
 
 ### Added
@@ -105,6 +116,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Contributing guidelines (CONTRIBUTING.md)
 - MIT License
 
-[unreleased]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.2.0...HEAD
+[unreleased]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/bhaskarvilles/kerdos-ui/releases/tag/v0.1.0

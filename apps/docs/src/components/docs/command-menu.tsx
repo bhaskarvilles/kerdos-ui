@@ -13,6 +13,17 @@ import {
 } from '@kerdosui/react'
 import { getSidebarNav } from '@/config/nav'
 
+/** Substring match: prefix matches rank first, then word and keyword matches. */
+function filter(value: string, search: string, keywords?: string[]) {
+  const query = search.trim().toLowerCase()
+  if (!query) return 1
+  const title = value.toLowerCase()
+  if (title.startsWith(query)) return 1
+  if (title.includes(query)) return 0.7
+  if (keywords?.some((k) => k.toLowerCase().includes(query))) return 0.3
+  return 0
+}
+
 /** Global search. Opens with ⌘K or Ctrl+K and indexes every docs page. */
 export function CommandMenu() {
   const router = useRouter()
@@ -54,6 +65,7 @@ export function CommandMenu() {
         onOpenChange={setOpen}
         title="Search documentation"
         description="Search pages and components."
+        commandProps={{ filter }}
       >
         <CommandInput placeholder="Search docs and components..." />
         <CommandList>
@@ -63,7 +75,8 @@ export function CommandMenu() {
               {section.items.map((item) => (
                 <CommandItem
                   key={item.href}
-                  value={`${section.title} ${item.title}`}
+                  value={item.title}
+                  keywords={[section.title]}
                   onSelect={() => go(item.href)}
                 >
                   <FileText />
