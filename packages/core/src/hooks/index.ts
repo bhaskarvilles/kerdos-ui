@@ -14,3 +14,5 @@ export { useMounted } from './use-mounted'
 
 export { useToggle } from './use-toggle'
 export type { UseToggleReturn } from './use-toggle'
+export { useTypewriter } from './use-typewriter'
+export type { UseTypewriterOptions, UseTypewriterReturn } from './use-typewriter'

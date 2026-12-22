@@ -5,6 +5,13 @@ All notable changes to Kerdos UI will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-22
+
+### Added
+- AI components: `Message`, `MessageAvatar`, `TypingIndicator`, `Conversation` (sticks to the latest message, with a scroll button), `PromptInput` (auto-growing textarea, Enter to send, stop button, token counter), `TypewriterText` and the `useTypewriter` hook, `CodeBlock` (language or filename header, line numbers, highlighted lines, copy button, optional pre-highlighted HTML), `Reasoning`, `Suggestion`
+- A composed Chat example in the docs
+- 27 tests for the AI components
+
 ## [0.3.0] - 2026-12-22
 
 ### Added
@@ -116,7 +123,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Contributing guidelines (CONTRIBUTING.md)
 - MIT License
 
-[unreleased]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.3.0...HEAD
+[unreleased]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/bhaskarvilles/kerdos-ui/releases/tag/v0.1.0

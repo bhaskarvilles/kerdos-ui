@@ -1,6 +1,6 @@
 {
   "name": "@kerdosui/tokens",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Design tokens for Kerdos UI",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
