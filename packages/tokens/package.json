@@ -1,6 +1,6 @@
 {
   "name": "@kerdosui/tokens",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Design tokens for Kerdos UI",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
@@ -11,11 +11,13 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
     },
-    "./css": "./src/tokens.css"
+    "./css": "./src/tokens.css",
+    "./tailwind": "./tailwind-preset.js"
   },
   "files": [
     "dist",
-    "src/tokens.css"
+    "src/tokens.css",
+    "tailwind-preset.js"
   ],
   "scripts": {
     "build": "tsup src/index.ts --format cjs,esm --dts",
@@ -30,5 +32,16 @@
   },
   "sideEffects": [
     "*.css"
-  ]
+  ],
+  "dependencies": {
+    "tailwindcss-animate": "^1.0.7"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^3.4.0"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  }
 }

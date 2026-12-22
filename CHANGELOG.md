@@ -5,6 +5,14 @@ All notable changes to Kerdos UI will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-22
+
+### Added
+- `@kerdosui/cli`: `kerdos init`, `add`, `list`, `diff` and `update` copy components into a project as source, install their npm packages and keep track of local edits
+- Component registry served at https://ui.kerdos.in/r, generated from the library source
+- CLI reference page and a CLI install tab on every component page
+- Tailwind preset in `@kerdosui/tokens/tailwind` (still available as `@kerdosui/react/tailwind`)
+
 ## [0.4.0] - 2026-12-22
 
 ### Added
@@ -123,7 +131,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Contributing guidelines (CONTRIBUTING.md)
 - MIT License
 
-[unreleased]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.4.0...HEAD
+[unreleased]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.1.0...v0.2.0

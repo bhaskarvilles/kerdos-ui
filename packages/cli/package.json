@@ -1,0 +1,53 @@
+{
+  "name": "@kerdosui/cli",
+  "version": "0.5.0",
+  "description": "CLI for Kerdos UI. Add components to your project as source code.",
+  "keywords": [
+    "kerdos",
+    "kerdos-ui",
+    "cli",
+    "components",
+    "react",
+    "tailwind"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bhaskarvilles/kerdos-ui.git",
+    "directory": "packages/cli"
+  },
+  "license": "MIT",
+  "author": "Bhaskar Ram Alllam",
+  "type": "module",
+  "bin": {
+    "kerdos": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsup",
+    "dev": "tsup --watch",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "diff": "^9.0.0",
+    "picocolors": "^1.1.1",
+    "prompts": "^2.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/prompts": "^2.4.9",
+    "tsup": "^8.0.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

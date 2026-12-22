@@ -3,7 +3,7 @@ import { CodeBlock } from '@/components/docs/code-block'
 import { DocsPage } from '@/components/docs/docs-page'
 import { InstallTabs } from '@/components/docs/install-tabs'
 import { installCommands } from '@/lib/install-commands'
-import { Code, H3, P, Steps } from '@/components/docs/prose'
+import { A, Code, H3, P, Steps } from '@/components/docs/prose'
 
 export const metadata: Metadata = { title: 'Installation' }
 
@@ -15,6 +15,10 @@ export default function InstallationPage() {
       prev={{ title: 'Introduction', href: '/docs' }}
       next={{ title: 'Theming', href: '/docs/theming' }}
     >
+      <P>
+        This guide installs the <Code>@kerdosui/react</Code> package. If you would rather copy component source into
+        your project and edit it, use the <A href="/docs/cli">CLI</A> instead.
+      </P>
       <Steps>
         <H3>Install the package</H3>
         <InstallTabs commands={installCommands('@kerdosui/react')} />

@@ -3,8 +3,8 @@ import { notFound } from 'next/navigation'
 import { CodeBlock } from '@/components/docs/code-block'
 import { ComponentPreview } from '@/components/docs/component-preview'
 import { DocsPage } from '@/components/docs/docs-page'
-import { InstallTabs } from '@/components/docs/install-tabs'
-import { installCommands } from '@/lib/install-commands'
+import { ComponentInstall } from '@/components/docs/component-install'
+import { getRegistryItems } from '@/lib/registry-check'
 import { H2, P, UL } from '@/components/docs/prose'
 import { KeyboardTable, PropsTable } from '@/components/docs/props-table'
 import { components, getComponent } from '@/registry'
@@ -46,7 +46,7 @@ export default async function ComponentPage({ params }: PageProps) {
       <ComponentPreview name={hero.name} />
 
       <H2>Installation</H2>
-      <InstallTabs commands={installCommands('@kerdosui/react')} />
+      <ComponentInstall items={getRegistryItems(doc)} />
 
       <H2>Usage</H2>
       <CodeBlock lang="tsx" code={doc.usage.import} />

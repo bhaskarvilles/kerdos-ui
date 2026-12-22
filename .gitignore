@@ -45,3 +45,6 @@ next-env.d.ts
 *~
 # Cloudflare
 .wrangler
+
+# Generated component registry (scripts/build-registry.mjs)
+apps/docs/public/r

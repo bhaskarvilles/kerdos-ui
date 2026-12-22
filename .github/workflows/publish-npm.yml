@@ -28,7 +28,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build packages
-        run: pnpm build --filter=@kerdosui/tokens --filter=@kerdosui/react
+        run: pnpm build --filter=@kerdosui/tokens --filter=@kerdosui/react --filter=@kerdosui/cli
 
       - name: Publish @kerdosui/tokens
         run: pnpm --filter @kerdosui/tokens publish --access public --no-git-checks
@@ -37,5 +37,9 @@ jobs:
 
       - name: Publish @kerdosui/react
         run: pnpm --filter @kerdosui/react publish --access public --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish @kerdosui/cli
+        run: pnpm --filter @kerdosui/cli publish --access public --no-git-checks
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

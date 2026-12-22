@@ -11,3 +11,13 @@ export function installCommands(packages: string, dev = false): InstallCommands 
     bun: `bun add ${dev ? '-d ' : ''}${packages}`,
   }
 }
+
+/** Build commands that run the CLI with each package manager's runner */
+export function cliCommands(args: string): InstallCommands {
+  return {
+    pnpm: `pnpm dlx @kerdosui/cli@latest ${args}`,
+    npm: `npx @kerdosui/cli@latest ${args}`,
+    yarn: `yarn dlx @kerdosui/cli@latest ${args}`,
+    bun: `bunx --bun @kerdosui/cli@latest ${args}`,
+  }
+}

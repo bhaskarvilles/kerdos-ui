@@ -9,6 +9,7 @@ const className = {
 export const ai: ComponentDoc[] = [
   {
     slug: 'chat',
+    registryItems: ['conversation', 'message', 'prompt-input', 'reasoning', 'code-block', 'suggestion'],
     title: 'Chat',
     description: 'A complete chat interface composed from Conversation, Message, Reasoning, CodeBlock and PromptInput.',
     category: 'AI',

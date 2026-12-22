@@ -34,5 +34,7 @@ export interface ComponentDoc {
   api?: ApiDoc[]
   keyboard?: { keys: string; description: string }[]
   accessibility?: string[]
+  /** Registry item names the CLI installs for this page. Defaults to [slug]. */
+  registryItems?: string[]
   isNew?: boolean
 }
