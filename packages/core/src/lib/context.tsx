@@ -18,6 +18,7 @@ function isThemeMode(value: unknown): value is ThemeMode {
   return value === 'light' || value === 'dark' || value === 'system'
 }
 
+export type { ThemeName }
 export type ThemeMode = 'light' | 'dark' | 'system'
 
 export interface KerdosTheme {

@@ -53,7 +53,7 @@ program
   .command('list')
   .alias('ls')
   .description('list components in the registry')
-  .option('-t, --type <type>', 'filter by type: ui, lib or hook')
+  .option('-t, --type <type>', 'filter by type: ui, block, lib or hook')
   .option('--json', 'print JSON')
   .option(...registryOption)
   .option(...cwdOption)

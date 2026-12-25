@@ -103,8 +103,18 @@ export async function init(options: InitOptions) {
     $schema: 'https://ui.kerdos.in/schema.json',
     registry: options.registry ?? DEFAULT_REGISTRY,
     tailwind: { config: answers.tailwindConfig, css: answers.css },
-    aliases: { components: `${alias}/components/ui`, lib: `${alias}/lib`, hooks: `${alias}/hooks` },
-    paths: { components: dir('components/ui'), lib: dir('lib'), hooks: dir('hooks') },
+    aliases: {
+      components: `${alias}/components/ui`,
+      lib: `${alias}/lib`,
+      hooks: `${alias}/hooks`,
+      blocks: `${alias}/components/blocks`,
+    },
+    paths: {
+      components: dir('components/ui'),
+      lib: dir('lib'),
+      hooks: dir('hooks'),
+      blocks: dir('components/blocks'),
+    },
   }
   await writeConfig(cwd, config)
   logger.success(`Wrote ${CONFIG_FILE}`)

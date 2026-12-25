@@ -4,9 +4,16 @@
   "title": "Kerdos UI configuration",
   "description": "Configuration written by `kerdos init` to kerdos.json.",
   "type": "object",
-  "required": ["registry", "tailwind", "aliases", "paths"],
+  "required": [
+    "registry",
+    "tailwind",
+    "aliases",
+    "paths"
+  ],
   "properties": {
-    "$schema": { "type": "string" },
+    "$schema": {
+      "type": "string"
+    },
     "registry": {
       "type": "string",
       "description": "Base URL or local directory of the component registry.",
@@ -14,30 +21,72 @@
     },
     "tailwind": {
       "type": "object",
-      "required": ["css"],
+      "required": [
+        "css"
+      ],
       "properties": {
-        "config": { "type": "string", "description": "Path to tailwind.config file." },
-        "css": { "type": "string", "description": "Path to the global CSS file." }
+        "config": {
+          "type": "string",
+          "description": "Path to tailwind.config file."
+        },
+        "css": {
+          "type": "string",
+          "description": "Path to the global CSS file."
+        }
       }
     },
     "aliases": {
       "type": "object",
-      "required": ["components", "lib", "hooks"],
+      "required": [
+        "components",
+        "lib",
+        "hooks"
+      ],
       "description": "Import specifiers written into copied files.",
       "properties": {
-        "components": { "type": "string", "default": "@/components/ui" },
-        "lib": { "type": "string", "default": "@/lib" },
-        "hooks": { "type": "string", "default": "@/hooks" }
+        "components": {
+          "type": "string",
+          "default": "@/components/ui"
+        },
+        "lib": {
+          "type": "string",
+          "default": "@/lib"
+        },
+        "hooks": {
+          "type": "string",
+          "default": "@/hooks"
+        },
+        "blocks": {
+          "type": "string",
+          "default": "@/components/blocks"
+        }
       }
     },
     "paths": {
       "type": "object",
-      "required": ["components", "lib", "hooks"],
+      "required": [
+        "components",
+        "lib",
+        "hooks"
+      ],
       "description": "Directories, relative to the project root, where files are written.",
       "properties": {
-        "components": { "type": "string", "default": "src/components/ui" },
-        "lib": { "type": "string", "default": "src/lib" },
-        "hooks": { "type": "string", "default": "src/hooks" }
+        "components": {
+          "type": "string",
+          "default": "src/components/ui"
+        },
+        "lib": {
+          "type": "string",
+          "default": "src/lib"
+        },
+        "hooks": {
+          "type": "string",
+          "default": "src/hooks"
+        },
+        "blocks": {
+          "type": "string",
+          "default": "src/components/blocks"
+        }
       }
     }
   }

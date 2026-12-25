@@ -28,3 +28,11 @@ export function getRegistryItems(doc: ComponentDoc): string[] {
   }
   return items
 }
+
+/** Fails the build when a block page points at a missing registry item */
+export function assertRegistryItems(names: string[]) {
+  const known = registryNames()
+  for (const name of names) {
+    if (!known.has(name)) throw new Error(`Registry item "${name}" does not exist. Did the registry build run?`)
+  }
+}

@@ -11,7 +11,7 @@ import {
   CommandItem,
   CommandList,
 } from '@kerdosui/react'
-import { getSidebarNav } from '@/config/nav'
+import { extraPages, getSidebarNav } from '@/config/nav'
 
 /** Substring match: prefix matches rank first, then word and keyword matches. */
 function filter(value: string, search: string, keywords?: string[]) {
@@ -70,6 +70,14 @@ export function CommandMenu() {
         <CommandInput placeholder="Search docs and components..." />
         <CommandList>
           <CommandEmpty>No results found.</CommandEmpty>
+          <CommandGroup heading="Pages">
+            {extraPages.map((page) => (
+              <CommandItem key={page.href} value={page.title} keywords={['Pages']} onSelect={() => go(page.href)}>
+                <FileText />
+                {page.title}
+              </CommandItem>
+            ))}
+          </CommandGroup>
           {sections.map((section) => (
             <CommandGroup key={section.title} heading={section.title}>
               {section.items.map((item) => (

@@ -19,7 +19,7 @@ export interface ExampleDoc {
   description?: string
 }
 
-export type ComponentCategory = 'Components' | 'AI' | 'Effects'
+export type ComponentCategory = 'Components' | 'Charts' | 'AI' | 'Effects'
 
 export interface ComponentDoc {
   slug: string

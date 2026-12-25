@@ -53,6 +53,10 @@ export * from './prompt-input'
 export * from './reasoning'
 export * from './suggestion'
 export * from './typewriter-text'
+// Data display
+export * from './chart'
+export * from './sparkline'
+export * from './stat-card'
 // Advanced Components
 export * from './copy-button'
 export * from './theme-toggle'

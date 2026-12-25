@@ -15,6 +15,8 @@ export interface NavSection {
 export const mainNav: NavItem[] = [
   { title: 'Docs', href: '/docs' },
   { title: 'Components', href: '/docs/components' },
+  { title: 'Blocks', href: '/blocks' },
+  { title: 'Themes', href: '/themes' },
 ]
 
 const gettingStarted: NavSection = {
@@ -30,13 +32,14 @@ const gettingStarted: NavSection = {
 
 const categoryTitles: Record<ComponentCategory, string> = {
   Components: 'Components',
+  Charts: 'Charts',
   AI: 'AI',
   Effects: 'Effects',
 }
 
 export function getSidebarNav(): NavSection[] {
   const sections: NavSection[] = [gettingStarted]
-  for (const category of ['Components', 'AI', 'Effects'] as const) {
+  for (const category of ['Components', 'Charts', 'AI', 'Effects'] as const) {
     const items = components
       .filter((c) => c.category === category)
       .map((c) => ({
@@ -53,3 +56,9 @@ export function getSidebarNav(): NavSection[] {
 export function normalizePath(path: string) {
   return path.length > 1 ? path.replace(/\/$/, '') : path
 }
+
+/** Pages outside the docs sidebar that search should still find */
+export const extraPages: NavItem[] = [
+  { title: 'Blocks', href: '/blocks' },
+  { title: 'Themes', href: '/themes' },
+]

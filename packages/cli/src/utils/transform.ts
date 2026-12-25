@@ -1,4 +1,4 @@
-import type { KerdosConfig } from './config'
+import { blocksAlias, type KerdosConfig } from './config'
 
 /**
  * Registry files use canonical imports (@/components/ui/x, @/lib/x, @/hooks/x).
@@ -6,12 +6,19 @@ import type { KerdosConfig } from './config'
  */
 export function transformImports(content: string, config: KerdosConfig): string {
   const { aliases } = config
+  const alias = (kind: 'components/ui' | 'components/blocks' | 'lib' | 'hooks') => {
+    const value =
+      kind === 'components/ui'
+        ? aliases.components
+        : kind === 'components/blocks'
+          ? blocksAlias(config)
+          : aliases[kind]
+    return value.replace(/\/$/, '')
+  }
   return content.replace(
-    /(['"])@\/(components\/ui|lib|hooks)\//g,
-    (_match, quote: string, kind: 'components/ui' | 'lib' | 'hooks') => {
-      const alias = kind === 'components/ui' ? aliases.components : aliases[kind]
-      return `${quote}${alias.replace(/\/$/, '')}/`
-    }
+    /(['"])@\/(components\/ui|components\/blocks|lib|hooks)\//g,
+    (_match, quote: string, kind: 'components/ui' | 'components/blocks' | 'lib' | 'hooks') =>
+      `${quote}${alias(kind)}/`
   )
 }
 

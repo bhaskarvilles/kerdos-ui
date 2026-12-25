@@ -6,7 +6,7 @@ import { CliError } from './logger'
 export const CONFIG_FILE = 'kerdos.json'
 export const DEFAULT_REGISTRY = 'https://ui.kerdos.in/r'
 
-export type ItemType = 'ui' | 'lib' | 'hook'
+export type ItemType = 'ui' | 'lib' | 'hook' | 'block'
 
 export interface KerdosConfig {
   $schema?: string
@@ -17,19 +17,28 @@ export interface KerdosConfig {
     css: string
   }
   /** Import specifiers used inside the copied files */
-  aliases: { components: string; lib: string; hooks: string }
+  aliases: { components: string; lib: string; hooks: string; blocks?: string }
   /** Directories, relative to the project root, where files are written */
-  paths: { components: string; lib: string; hooks: string }
+  paths: { components: string; lib: string; hooks: string; blocks?: string }
 }
 
-const typeToKey: Record<ItemType, 'components' | 'lib' | 'hooks'> = {
+const typeToKey: Record<Exclude<ItemType, 'block'>, 'components' | 'lib' | 'hooks'> = {
   ui: 'components',
   lib: 'lib',
   hook: 'hooks',
 }
 
+/** Blocks default to a "blocks" folder next to the components folder */
+export function blocksPath(config: KerdosConfig): string {
+  return config.paths.blocks ?? path.posix.join(path.posix.dirname(config.paths.components), 'blocks')
+}
+
+export function blocksAlias(config: KerdosConfig): string {
+  return config.aliases.blocks ?? path.posix.join(path.posix.dirname(config.aliases.components), 'blocks')
+}
+
 export function targetDir(config: KerdosConfig, type: ItemType): string {
-  return config.paths[typeToKey[type]]
+  return type === 'block' ? blocksPath(config) : config.paths[typeToKey[type]]
 }
 
 export function isValidConfig(value: unknown): value is KerdosConfig {

@@ -100,11 +100,12 @@ export default function Page() {
       <CodeBlock lang="bash" code="kerdos add [components...] [options]" />
       <P>
         With no names, an interactive list opens. A file that already exists and differs is never replaced without
-        asking.
+        asking. You can also add a <A href="/blocks">block</A>, a complete layout such as{' '}
+        <Code>dashboard-shell</Code>, which lands in your blocks folder together with every component it uses.
       </P>
       <Options
         rows={[
-          ['-a, --all', 'Add every component.'],
+          ['-a, --all', 'Add every component (not blocks).'],
           ['-o, --overwrite', 'Replace files that already exist.'],
           ['-y, --yes', 'Do not ask questions. Existing edited files are kept.'],
           ['--no-install', 'Write files but do not install npm packages.'],
@@ -116,7 +117,7 @@ export default function Page() {
       <CodeBlock lang="bash" code="kerdos list [options]" />
       <Options
         rows={[
-          ['-t, --type <type>', 'Filter by ui, lib or hook.'],
+          ['-t, --type <type>', 'Filter by ui, block, lib or hook.'],
           ['--json', 'Print machine-readable JSON.'],
           ...options,
         ]}

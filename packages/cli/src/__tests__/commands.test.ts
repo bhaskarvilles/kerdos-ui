@@ -180,6 +180,87 @@ describe('add', () => {
   })
 })
 
+describe('blocks', () => {
+  it('rewrites library imports into per-file imports with dependencies', async () => {
+    const item = await fetchItem(registry, 'dashboard-shell')
+    expect(item.type).toBe('block')
+    const code = item.files[0].content
+    expect(code).not.toContain('@kerdosui/react')
+    expect(code).toMatch(/import \{[^}]*StatCard[^}]*\} from '@\/components\/ui\/stat-card'/)
+    expect(code).toMatch(/import \{[^}]*\bChart\b[^}]*\} from '@\/components\/ui\/chart'/)
+    expect(item.registryDependencies).toEqual(expect.arrayContaining(['chart', 'stat-card', 'table', 'dropdown-menu']))
+    expect(item.dependencies).toContain('lucide-react@^0.309.0')
+  })
+
+  it('keeps every statement on its own line after rewriting imports', async () => {
+    const index = await fetchIndex(registry)
+    const blocks = index.items.filter((i) => i.type === 'block')
+    expect(blocks.length).toBeGreaterThanOrEqual(5)
+    for (const entry of blocks) {
+      const code = (await fetchItem(registry, entry.name)).files[0].content
+      expect(code, entry.name).not.toMatch(/from '[^']+'[^\s;]/)
+      expect(code, entry.name).not.toMatch(/from '[^']+'[ \t]*(?:const|let|function|export|interface|type)\b/)
+      for (const line of code.split('\n')) {
+        if (line.startsWith('import ')) expect(line, `${entry.name}: ${line}`).toMatch(/^import .+ from '[^']+'$|^import \* as \w+ from '[^']+'$|^import \{$/)
+      }
+    }
+  })
+
+  it('maps hooks and types to the right modules', async () => {
+    const item = await fetchItem(registry, 'settings-page')
+    const code = item.files[0].content
+    expect(code).toMatch(/useKerdosTheme[^}]*\} from '@\/lib\/context'/)
+    expect(code).toMatch(/type ThemeName/)
+    expect(item.registryDependencies).toContain('provider')
+  })
+
+  async function project() {
+    const dir = makeProject()
+    await init({ cwd: dir, yes: true, install: false, registry })
+    return dir
+  }
+
+  it('installs a block with everything it needs into the blocks folder', async () => {
+    const dir = await project()
+    await add(['login-form'], { cwd: dir, yes: true, install: false })
+    const code = read(dir, 'src/components/blocks/login-form.tsx')
+    expect(code).toContain("from '@/components/ui/card'")
+    for (const f of ['card', 'input', 'label', 'checkbox', 'button', 'alert', 'separator']) {
+      expect(existsSync(path.join(dir, `src/components/ui/${f}.tsx`)), f).toBe(true)
+    }
+  })
+
+  it('falls back to a blocks folder next to components when the config has none', async () => {
+    const dir = await project()
+    const cfg = JSON.parse(read(dir, 'kerdos.json'))
+    delete cfg.paths.blocks
+    delete cfg.aliases.blocks
+    cfg.paths.components = 'app/ui'
+    write(dir, 'kerdos.json', JSON.stringify(cfg))
+    await add(['pricing-section'], { cwd: dir, yes: true, install: false })
+    expect(existsSync(path.join(dir, 'app/blocks/pricing-section.tsx'))).toBe(true)
+  })
+
+  it('is not included in --all', async () => {
+    const dir = await project()
+    await add([], { cwd: dir, yes: true, all: true, install: false })
+    expect(existsSync(path.join(dir, 'src/components/blocks'))).toBe(false)
+  })
+
+  it('shows up in list and diff', async () => {
+    const dir = await project()
+    await add(['pricing-section'], { cwd: dir, yes: true, install: false })
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {})
+    await list({ cwd: dir, registry, json: true, type: 'block' })
+    const printed = JSON.parse(log.mock.calls[0][0] as string) as { name: string }[]
+    expect(printed.map((i) => i.name)).toContain('pricing-section')
+    log.mockClear()
+    await diff(['pricing-section'], { cwd: dir })
+    expect(log.mock.calls.flat().join('\n')).toContain('up to date')
+    log.mockRestore()
+  })
+})
+
 describe('list, diff and update', () => {
   it('lists registry items as JSON', async () => {
     const dir = makeProject()

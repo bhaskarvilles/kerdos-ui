@@ -14,7 +14,7 @@ The command is `kerdos` once installed. It works with Next.js, Vite and Remix, a
 | Command | What it does |
 | --- | --- |
 | `kerdos init` | Detects your setup, writes `kerdos.json`, adds the Tailwind preset and theme CSS, and copies the core files. |
-| `kerdos add [components...]` | Copies components and the items they depend on, and installs their npm packages. Opens a picker with no names. `--all` adds everything. |
+| `kerdos add [names...]` | Copies components, blocks and the items they depend on, and installs their npm packages. Opens a picker with no names. `--all` adds every component. |
 | `kerdos list` | Lists the registry. `--json` for scripts. |
 | `kerdos diff [components...]` | Shows how installed files differ from the registry. |
 | `kerdos update [components...]` | Replaces installed files with the registry version, asking before each overwrite. |

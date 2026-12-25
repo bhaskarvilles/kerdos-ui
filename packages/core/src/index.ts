@@ -15,6 +15,7 @@ export * from './hooks'
 // Utilities
 export * from './lib/utils'
 export * from './lib/variants'
+export * from './lib/chart-utils'
 
 // Re-export tokens
 export * from '@kerdosui/tokens'

@@ -5,6 +5,18 @@ All notable changes to Kerdos UI will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-22
+
+### Added
+- Chart components: `Chart` (line, area and bar, stacked or grouped, with tooltip, legend and a data table for screen readers), `Sparkline` and `StatCard`, plus the `chart-utils` helpers (`niceTicks`, `smoothPath`, `formatCompact` and more)
+- Chart palette variables `--chart-2` to `--chart-5` in `@kerdosui/tokens`
+- Blocks: Dashboard, AI chat, Settings, Pricing and Login, at https://ui.kerdos.in/blocks. Install one with `kerdos add <block>`; the CLI writes it to a `blocks` folder with every component it uses
+- Theme playground at https://ui.kerdos.in/themes: pick a theme and mode, edit colors and radius live, export CSS or TypeScript
+- `ThemeName` is re-exported from `@kerdosui/react`'s theme module for copy-in projects
+
+### Fixed
+- A light region now works inside a dark page: the light palette also matches `.light`
+
 ## [0.5.0] - 2026-12-22
 
 ### Added
@@ -131,7 +143,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Contributing guidelines (CONTRIBUTING.md)
 - MIT License
 
-[unreleased]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.5.0...HEAD
+[unreleased]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.2.0...v0.3.0
