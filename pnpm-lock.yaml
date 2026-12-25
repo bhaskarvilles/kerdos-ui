@@ -282,6 +282,12 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@7.3.8)
 
+  packages/kerdos:
+    dependencies:
+      '@kerdosui/cli':
+        specifier: workspace:*
+        version: link:../cli
+
   packages/tokens:
     dependencies:
       tailwindcss:

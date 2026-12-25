@@ -1,0 +1,31 @@
+{
+  "name": "kerdos",
+  "version": "0.7.1",
+  "description": "Add Kerdos UI components to your project as source code. Same as @kerdosui/cli.",
+  "keywords": ["kerdos", "kerdos-ui", "cli", "components", "react", "tailwind"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bhaskarvilles/kerdos-ui.git",
+    "directory": "packages/kerdos"
+  },
+  "homepage": "https://ui.kerdos.in",
+  "license": "MIT",
+  "author": "Bhaskar Ram Alllam",
+  "type": "module",
+  "bin": {
+    "kerdos": "./bin.js"
+  },
+  "files": ["bin.js", "README.md"],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@kerdosui/cli": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

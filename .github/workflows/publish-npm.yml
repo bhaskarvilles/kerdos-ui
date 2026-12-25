@@ -43,3 +43,9 @@ jobs:
         run: pnpm --filter @kerdosui/cli publish --access public --no-git-checks
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # Last, so a permissions problem here cannot block the packages above.
+      # It depends on the exact @kerdosui/cli version published in the previous step.
+      - name: Publish kerdos
+        run: pnpm --filter kerdos publish --access public --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
