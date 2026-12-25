@@ -23,8 +23,16 @@ export type CalendarProps = DayPickerProps
  * ```
  */
 export function Calendar({ className, classNames, showOutsideDays = true, ...props }: CalendarProps) {
+  const lang = props.locale?.code
   return (
     <DayPicker
+      labels={{
+        // The default label spells the day as "29th", which does not contain the visible "29",
+        // so speech control users could not say what they see. Use plain numbers.
+        labelDayButton: (date, modifiers) =>
+          `${new Intl.DateTimeFormat(lang, { dateStyle: 'full' }).format(date)}${modifiers.today ? ' (today)' : ''}`,
+        ...props.labels,
+      }}
       showOutsideDays={showOutsideDays}
       className={cn('p-3', className)}
       classNames={{
@@ -46,7 +54,7 @@ export function Calendar({ className, classNames, showOutsideDays = true, ...pro
         ),
         selected: '[&>button]:bg-primary [&>button]:text-primary-foreground [&>button:hover]:bg-primary [&>button:hover]:text-primary-foreground',
         today: '[&>button]:underline [&>button]:underline-offset-4 [&>button]:font-semibold',
-        outside: 'text-muted-foreground opacity-50',
+        outside: 'text-muted-foreground',
         disabled: 'text-muted-foreground opacity-40',
         hidden: 'invisible',
         range_start: 'rounded-l-md',

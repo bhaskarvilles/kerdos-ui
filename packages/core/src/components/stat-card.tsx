@@ -90,7 +90,7 @@ export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
                 data-trend={direction}
                 className={cn(
                   'inline-flex items-center gap-0.5 font-medium',
-                  good === true && 'text-green-600 dark:text-green-500',
+                  good === true && 'text-green-700 dark:text-green-400',
                   good === false && 'text-destructive'
                 )}
               >

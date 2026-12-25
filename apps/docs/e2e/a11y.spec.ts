@@ -1,0 +1,38 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test } from '@playwright/test'
+
+// Pages that cover the main layouts and the denser components.
+const pages = [
+  '/',
+  '/docs/',
+  '/docs/installation/',
+  '/docs/components/button/',
+  '/docs/components/data-table/',
+  '/docs/components/form/',
+  '/docs/components/multi-select/',
+  '/docs/components/file-upload/',
+  '/docs/components/chart/',
+  '/docs/components/calendar/',
+  '/blocks/',
+  '/themes/',
+]
+
+for (const mode of ['dark', 'light'] as const) {
+  test.describe(`accessibility (${mode})`, () => {
+    for (const url of pages) {
+      test(`${url} has no serious or critical violations`, async ({ page }) => {
+        await page.addInitScript(
+          (m) => localStorage.setItem('kerdos-theme', JSON.stringify({ theme: 'kerdos', mode: m })),
+          mode
+        )
+        await page.goto(url)
+        await page.waitForLoadState('networkidle')
+        const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()
+        const serious = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
+        expect(
+          serious.map((v) => `${v.id} (${v.impact}): ${v.nodes.length} node(s), e.g. ${v.nodes[0]?.target.join(' ')}`)
+        ).toEqual([])
+      })
+    }
+  })
+}

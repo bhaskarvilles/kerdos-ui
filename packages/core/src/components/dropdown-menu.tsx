@@ -97,7 +97,7 @@ export const DropdownMenuItem = React.forwardRef<
   <P.Item
     ref={ref}
     className={cn(
-      'relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+      'relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground focus:[&_[data-slot=shortcut]]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
       inset && 'pl-8',
       className
     )}
@@ -178,7 +178,7 @@ DropdownMenuSeparator.displayName = 'DropdownMenuSeparator'
 /** Keyboard shortcut hint aligned to the end of an item */
 export function DropdownMenuShortcut({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) {
   return (
-    <span className={cn('ml-auto text-xs tracking-widest text-muted-foreground', className)} {...props} />
+    <span data-slot="shortcut" className={cn('ml-auto text-xs tracking-widest text-muted-foreground', className)} {...props} />
   )
 }
 DropdownMenuShortcut.displayName = 'DropdownMenuShortcut'

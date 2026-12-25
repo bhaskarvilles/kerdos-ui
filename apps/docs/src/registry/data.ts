@@ -77,6 +77,7 @@ export const data: ComponentDoc[] = [
     examples: [
       { name: 'data-table-demo' },
       { name: 'data-table-rows', title: 'Row actions and custom cells', description: 'Cells can render anything: badges, menus, formatted values.' },
+      { name: 'data-table-server', title: 'Server-side', description: 'Pass the server prop and keep paging, sorting and filter state yourself. Fetch the current page whenever the state changes. This demo fakes the request with a 400 ms delay.' },
     ],
     usage: {
       import: `import { DataTable, DataTableColumnHeader, createSelectColumn, type ColumnDef } from '@kerdosui/react'`,
@@ -104,6 +105,14 @@ export const data: ComponentDoc[] = [
         { name: 'toolbar', type: 'ReactNode', description: 'Extra controls next to the search box.' },
         { name: 'emptyMessage', type: 'ReactNode', default: '"No results."', description: 'Shown when no rows match.' },
         { name: 'caption', type: 'string', description: 'Accessible name for the table.' },
+        { name: 'server', type: 'DataTableServerOptions', description: 'Switches to server-side mode. See the next table.' },
+      ] },
+      { name: 'DataTableServerOptions', description: 'With this set, `data` is just the current page and the table never sorts, filters or pages it locally.', props: [
+        { name: 'state', type: '{ pageIndex, pageSize, sorting, filter }', description: 'Current paging, sorting and filter text. You own it, usually in useState.' },
+        { name: 'onStateChange', type: '(state) => void', description: 'Called with the next state when the user pages, sorts, changes page size or filters. Sorting, page size and filter changes return to the first page.' },
+        { name: 'rowCount', type: 'number', description: 'Total rows across all pages after filtering. Used for the page count.' },
+        { name: 'loading', type: 'boolean', default: 'false', description: 'Dims the table and sets aria-busy while a request is in flight.' },
+        { name: 'debounceMs', type: 'number', default: '300', description: 'Wait after typing before reporting the filter.' },
       ] },
       { name: 'DataTableColumnHeader', props: [
         { name: 'column', type: 'Column', description: 'The column from the header render function.' },
@@ -117,7 +126,9 @@ export const data: ComponentDoc[] = [
     accessibility: [
       'Sorted headers set aria-sort. Sort buttons say which column they sort and its current direction.',
       'The selection summary is a polite live region, so changes are announced.',
-      'This version handles data in the browser. For server-side paging or virtualization, build on TanStack Table directly and reuse the Table parts.',
+      'Without the server prop, sorting, filtering and paging run in the browser. With it, the table reports changes and you fetch the page. Guard against out-of-order responses, as the example does.',
+      'In server mode, row selection is kept per row id across pages (set getRowId), but onSelectionChange only receives the selected rows on the current page.',
+      'Virtualization for very long single pages is not built in. For that, use TanStack Table with a virtualizer and the Table parts.',
     ],
   },
   {
@@ -253,5 +264,103 @@ export const data: ComponentDoc[] = [
       ] },
     ],
     accessibility: ['An ordered list of events. Pass dateTime so the time is machine readable.'],
+  },
+  {
+    slug: 'multi-select',
+    title: 'Multi Select',
+    description: 'Pick several options from a searchable, groupable list. Choices show as chips.',
+    category: 'Components',
+    isNew: true,
+    examples: [
+      { name: 'multi-select-demo' },
+      { name: 'multi-select-async', title: 'Async search', description: 'Pass onSearchChange to search on a server. The list is then not filtered locally, so you set options from the response.' },
+    ],
+    usage: {
+      import: `import { MultiSelect } from '@kerdosui/react'`,
+      code: `const [value, setValue] = React.useState<string[]>([])
+
+<MultiSelect
+  options={[
+    { value: 'react', label: 'React', group: 'Libraries' },
+    { value: 'next', label: 'Next.js', group: 'Frameworks' },
+  ]}
+  value={value}
+  onValueChange={setValue}
+  placeholder="Select technologies"
+/>`,
+    },
+    api: [
+      { name: 'MultiSelect', props: [
+        { name: 'options', type: '{ value: string; label: string; group?: string; disabled?: boolean }[]', description: 'The choices. Options with the same group are listed under one heading.' },
+        { name: 'value / defaultValue', type: 'string[]', description: 'Controlled or initial selection.' },
+        { name: 'onValueChange', type: '(value: string[]) => void', description: 'Called with the new selection.' },
+        { name: 'placeholder', type: 'string', default: '"Select options"', description: 'Shown when nothing is selected.' },
+        { name: 'searchPlaceholder', type: 'string', default: '"Search..."', description: 'Placeholder of the search box.' },
+        { name: 'maxCount', type: 'number', default: '3', description: 'Chips shown before the rest collapse into "+N more".' },
+        { name: 'clearable', type: 'boolean', default: 'true', description: 'Show a button that clears the selection.' },
+        { name: 'onSearchChange', type: '(query: string) => void', description: 'Turns on server-side search: local filtering is off and you update options.' },
+        { name: 'loading', type: 'boolean', default: 'false', description: 'Show a loading state in the list.' },
+        { name: 'emptyMessage', type: 'string', default: '"No results found."', description: 'Shown when nothing matches.' },
+        { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable the control.' },
+        { name: 'id', type: 'string', description: 'Id for the trigger so a Label can point to it.' },
+      ] },
+    ],
+    keyboard: [
+      { keys: 'Enter / Space / ArrowDown', description: 'Opens the list from the trigger.' },
+      { keys: 'ArrowDown / ArrowUp', description: 'Moves between options.' },
+      { keys: 'Enter', description: 'Selects or deselects the highlighted option.' },
+      { keys: 'Backspace', description: 'In an empty search box, removes the last chip.' },
+      { keys: 'Escape', description: 'Closes the list.' },
+    ],
+    accessibility: [
+      'The trigger is a combobox and options report aria-checked. Each chip has its own "Remove ..." button.',
+      'Chips keep their labels even if async results no longer include that option.',
+      'Give the trigger a visible Label (with id) or an aria-label.',
+    ],
+  },
+  {
+    slug: 'file-upload',
+    title: 'File Upload',
+    description: 'A drag and drop zone with type and size validation, image previews and upload progress.',
+    category: 'Components',
+    isNew: true,
+    examples: [
+      { name: 'file-upload-demo' },
+      { name: 'file-upload-single', title: 'Single file, no upload', description: 'Without the upload prop it only collects files, and you send them yourself. Control the list with value and onValueChange.' },
+    ],
+    usage: {
+      import: `import { FileUpload } from '@kerdosui/react'`,
+      code: `<FileUpload
+  multiple
+  accept="image/*,.pdf"
+  maxSize={5 * 1024 * 1024}
+  upload={async (file, { onProgress, signal }) => {
+    // send the file, calling onProgress(0..100); throw to mark it failed
+  }}
+/>`,
+    },
+    api: [
+      { name: 'FileUpload', props: [
+        { name: 'accept', type: 'string', description: 'Accepted types like the input accept attribute: "image/*,.pdf".' },
+        { name: 'multiple', type: 'boolean', default: 'false', description: 'Allow several files. Otherwise a new file replaces the old one.' },
+        { name: 'maxSize', type: 'number', description: 'Largest size per file, in bytes.' },
+        { name: 'maxFiles', type: 'number', description: 'Largest number of files in the list.' },
+        { name: 'upload', type: '(file, { onProgress, signal }) => Promise<void>', description: 'Uploads one file. Report progress from 0 to 100, and stop when signal aborts. Reject to mark it failed; the user can retry.' },
+        { name: 'onFilesAccepted', type: '(files: File[]) => void', description: 'Files that passed validation.' },
+        { name: 'onFilesRejected', type: '(rejections) => void', description: 'Files turned away, each with a reason: type, size, count or duplicate.' },
+        { name: 'value / onValueChange', type: 'FileItem[]', description: 'Control the list. Each item has id, file, status, progress and previewUrl.' },
+        { name: 'label / description', type: 'string', description: 'Text in the drop zone.' },
+        { name: 'disabled', type: 'boolean', default: 'false', description: 'Disable the zone.' },
+      ] },
+    ],
+    keyboard: [
+      { keys: 'Enter / Space', description: 'Opens the file picker from the drop zone.' },
+      { keys: 'Tab', description: 'Moves to the remove and retry buttons of each file.' },
+    ],
+    accessibility: [
+      'The drop zone is a button, so keyboard users can open the picker. Rejection messages are announced politely.',
+      'Progress bars have an accessible name with the file name and report their value.',
+      'Validation helpers matchesAccept and validateFile are exported if you need the same rules elsewhere. Always validate again on the server.',
+    ],
   },
 ]

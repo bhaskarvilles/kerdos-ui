@@ -283,10 +283,20 @@ describe('Calendar', () => {
     const onSelect = vi.fn()
     render(<Calendar mode="single" defaultMonth={new Date(2026, 2, 1)} onSelect={onSelect} />)
     expect(screen.getByText('March 2026')).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: /March 14th, 2026/ }))
+    await user.click(screen.getByRole('button', { name: /March 14, 2026/ }))
     expect(onSelect).toHaveBeenCalled()
     const picked = onSelect.mock.calls[0][0] as Date
     expect([picked.getFullYear(), picked.getMonth(), picked.getDate()]).toEqual([2026, 2, 14])
+  })
+
+  it('labels each day with a name that contains its visible number', () => {
+    render(<Calendar mode="single" defaultMonth={new Date(2026, 2, 1)} today={new Date(2026, 2, 14)} />)
+    const day = screen.getByRole('button', { name: /March 14, 2026/ })
+    expect(day).toHaveTextContent('14')
+    expect(day.getAttribute('aria-label')).toMatch(/Saturday/)
+    expect(day.getAttribute('aria-label')).toContain('(today)')
+    // "14" appears as a whole word, not only as "14th"
+    expect(day.getAttribute('aria-label')!.split(/\W+/)).toContain('14')
   })
 
   it('moves between months', async () => {
@@ -317,8 +327,8 @@ describe('Calendar', () => {
       )
     }
     render(<Range />)
-    await user.click(screen.getByRole('button', { name: /March 10th, 2026/ }))
-    await user.click(screen.getByRole('button', { name: /March 12th, 2026/ }))
+    await user.click(screen.getByRole('button', { name: /March 10, 2026/ }))
+    await user.click(screen.getByRole('button', { name: /March 12, 2026/ }))
     const range = onSelect.mock.lastCall![0] as { from: Date; to: Date }
     expect(range.from.getDate()).toBe(10)
     expect(range.to.getDate()).toBe(12)
@@ -335,8 +345,8 @@ describe('Calendar', () => {
         onSelect={onSelect}
       />
     )
-    expect(screen.getByRole('button', { name: /March 9th, 2026/ })).toBeDisabled()
-    await user.click(screen.getByRole('button', { name: /March 9th, 2026/ }))
+    expect(screen.getByRole('button', { name: /March 9, 2026/ })).toBeDisabled()
+    await user.click(screen.getByRole('button', { name: /March 9, 2026/ }))
     expect(onSelect).not.toHaveBeenCalled()
   })
 })
@@ -356,7 +366,7 @@ describe('DatePicker', () => {
     const trigger = screen.getByRole('button', { name: 'Due date' })
     expect(trigger).toHaveTextContent('Pick a date')
     await user.click(trigger)
-    await user.click(await screen.findByRole('button', { name: /June 15th, 2026/ }))
+    await user.click(await screen.findByRole('button', { name: /June 15, 2026/ }))
     expect(onValueChange).toHaveBeenCalledTimes(1)
     expect(screen.queryByRole('grid')).toBeNull()
     expect(trigger.textContent).toMatch(/2026-06-1[45]/)

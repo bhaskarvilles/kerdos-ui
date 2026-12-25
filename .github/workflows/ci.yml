@@ -38,3 +38,14 @@ jobs:
 
       - name: Test
         run: pnpm test
+      - name: Install Playwright browser
+        run: pnpm --filter docs exec playwright install --with-deps chromium
+      - name: End-to-end and accessibility tests
+        run: pnpm --filter docs exec playwright test
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: apps/docs/test-results
+          retention-days: 7

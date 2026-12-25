@@ -48,3 +48,7 @@ next-env.d.ts
 
 # Generated component registry (scripts/build-registry.mjs)
 apps/docs/public/r
+
+# Playwright
+test-results
+playwright-report

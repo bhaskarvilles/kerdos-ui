@@ -5,6 +5,26 @@ All notable changes to Kerdos UI will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0] - 2026-12-25
+
+### Added
+- `MultiSelect`: searchable, grouped, chip display, `maxCount` collapse, clear button, and async search through `onSearchChange` (chip labels survive changing results)
+- `FileUpload`: drag and drop, picker, `accept`/`maxSize`/`maxFiles` validation with reasons, image previews, per-file progress through an `upload` callback with abort and retry; `matchesAccept` and `validateFile` helpers
+- `DataTable` server mode: pass `server={{ state, onStateChange, rowCount, loading }}` to do paging, sorting and filtering on your server, with a debounced filter box
+- Playwright smoke tests (every component page, search, theming, blocks, registry) and axe accessibility checks on 12 pages in light and dark, run in CI
+- A unit test that checks WCAG AA contrast for 15 token pairs in all five themes, in light and dark
+
+### Fixed
+- `Progress` never passed `value` to its root, so screen readers announced every progress bar as indeterminate
+- `Slider` thumbs had no accessible name; `aria-label` now reaches each thumb ("minimum" and "maximum" for ranges)
+- `Chart`'s hidden data table could create a phantom scroll area; it is now clipped by a `div`
+- `CommandSeparator` no longer puts `role="separator"` inside the listbox, which is invalid ARIA
+- `Calendar` day labels contain the visible day number ("March 14, 2026"), and days from neighbouring months are readable
+- `FileUpload` drop zone is named by its full content
+- Alert, StatCard and Timeline status text meets 4.5:1 contrast in light and dark
+- Light-theme primaries (indigo, bronze, teal, emerald), `destructive` in all themes, and `muted-foreground` in several themes now meet AA contrast. Primary and destructive colors change slightly.
+- Menu shortcuts use the highlighted item's text color
+
 ## [0.7.1] - 2026-12-25
 
 ### Added
@@ -161,7 +181,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Contributing guidelines (CONTRIBUTING.md)
 - MIT License
 
-[unreleased]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.7.1...HEAD
+[unreleased]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.5.0...v0.6.0

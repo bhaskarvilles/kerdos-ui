@@ -47,8 +47,8 @@ export interface TimelineItemProps extends Omit<React.HTMLAttributes<HTMLLIEleme
 
 const statusClasses: Record<NonNullable<TimelineItemProps['status']>, string> = {
   default: 'border-border bg-muted text-muted-foreground',
-  success: 'border-green-500/40 bg-green-500/10 text-green-600 dark:text-green-500',
-  warning: 'border-yellow-500/40 bg-yellow-500/10 text-yellow-600 dark:text-yellow-500',
+  success: 'border-green-500/40 bg-green-500/10 text-green-700 dark:text-green-400',
+  warning: 'border-yellow-500/40 bg-yellow-500/10 text-yellow-700 dark:text-yellow-400',
   destructive: 'border-destructive/40 bg-destructive/10 text-destructive',
 }
 

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import {
   Badge,
@@ -80,5 +80,36 @@ describe('Spinner', () => {
   it('has an accessible status role', () => {
     render(<Spinner label="Fetching" />)
     expect(screen.getByRole('status', { name: 'Fetching' })).toBeInTheDocument()
+  })
+})
+
+describe('CommandSeparator', () => {
+  it('is presentational so the listbox only contains options and groups', async () => {
+    const { Command, CommandGroup, CommandItem, CommandList, CommandSeparator, CommandInput } = await import('../index')
+    window.HTMLElement.prototype.scrollIntoView = () => {}
+    class RO {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+    ;(globalThis as unknown as { ResizeObserver: typeof RO }).ResizeObserver = RO
+    const { container } = render(
+      <Command>
+        <CommandInput placeholder="Search" />
+        <CommandList>
+          <CommandGroup heading="A">
+            <CommandItem>One</CommandItem>
+          </CommandGroup>
+          <CommandSeparator />
+          <CommandGroup heading="B">
+            <CommandItem>Two</CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    )
+    expect(container.querySelector('[role="separator"]')).toBeNull()
+    expect(container.querySelector('[role="presentation"][aria-hidden="true"]')).not.toBeNull()
+    fireEvent.change(screen.getByPlaceholderText('Search'), { target: { value: 'one' } })
+    expect(container.querySelector('[role="presentation"][aria-hidden="true"]')).toBeNull()
   })
 })

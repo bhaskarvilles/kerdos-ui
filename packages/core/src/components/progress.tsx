@@ -35,6 +35,7 @@ export const Progress = React.forwardRef<
 >(({ className, value = 0, variant, ...props }, ref) => (
   <ProgressPrimitive.Root
     ref={ref}
+    value={value}
     className={cn(progressVariants({ variant }), className)}
     {...props}
   >

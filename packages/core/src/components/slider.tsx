@@ -24,6 +24,14 @@ export const Slider = React.forwardRef<
   SliderProps
 >(({ className, value, defaultValue, ...props }, ref) => {
   const count = (value ?? defaultValue ?? [0]).length
+  // Radix puts the name on the root, but screen readers announce the thumbs, so name those too
+  const label = props['aria-label']
+  const labelledBy = props['aria-labelledby']
+  const thumbLabel = (index: number) => {
+    if (!label) return undefined
+    if (count === 1) return label
+    return `${label} ${index === 0 ? 'minimum' : index === count - 1 ? 'maximum' : index + 1}`
+  }
   return (
     <SliderPrimitive.Root
       ref={ref}
@@ -38,6 +46,8 @@ export const Slider = React.forwardRef<
       {Array.from({ length: count }, (_, i) => (
         <SliderPrimitive.Thumb
           key={i}
+          aria-label={thumbLabel(i)}
+          aria-labelledby={labelledBy}
           className="block h-4 w-4 rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
         />
       ))}

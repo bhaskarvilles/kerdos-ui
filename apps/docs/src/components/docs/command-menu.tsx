@@ -52,10 +52,10 @@ export function CommandMenu() {
         variant="outline"
         onClick={() => setOpen(true)}
         className="h-9 w-9 justify-center px-0 font-normal text-muted-foreground sm:w-56 sm:justify-start sm:px-3 lg:w-64"
-        aria-label="Search documentation"
       >
         <Search className="h-4 w-4 shrink-0" />
         <span className="hidden sm:inline">Search docs...</span>
+        <span className="sr-only sm:hidden">Search docs</span>
         <kbd className="pointer-events-none ml-auto hidden h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium sm:flex">
           <span className="text-xs">⌘</span>K
         </kbd>

@@ -5,7 +5,7 @@ let highlighter: Promise<Highlighter> | null = null
 
 function getHighlighter() {
   highlighter ??= createHighlighter({
-    themes: ['github-light', 'github-dark'],
+    themes: ['github-light-high-contrast', 'github-dark-high-contrast'],
     langs: ['tsx', 'ts', 'bash', 'css', 'json', 'js'],
   })
   return highlighter
@@ -19,7 +19,7 @@ export async function highlight(code: string, lang = 'tsx') {
   const h = await getHighlighter()
   return h.codeToHtml(code.trimEnd(), {
     lang,
-    themes: { light: 'github-light', dark: 'github-dark' },
+    themes: { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' },
     defaultColor: false,
   })
 }

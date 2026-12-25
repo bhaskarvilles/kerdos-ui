@@ -46,6 +46,33 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '.
 
 export type { ColumnDef, Column }
 
+export interface DataTableServerState {
+  /** Zero based page */
+  pageIndex: number
+  /** Rows per page */
+  pageSize: number
+  /** Active sort, as TanStack Table sorting state */
+  sorting: SortingState
+  /** Text typed in the filter box */
+  filter: string
+}
+
+export interface DataTableServerOptions {
+  /** Current paging, sorting and filter. You own this state. */
+  state: DataTableServerState
+  /** Called with the next state whenever the user pages, sorts or filters */
+  onStateChange: (state: DataTableServerState) => void
+  /** Total rows across all pages, after filtering */
+  rowCount: number
+  /** True while a request is in flight */
+  loading?: boolean
+  /**
+   * Wait this long after typing before calling onStateChange for the filter
+   * @default 300
+   */
+  debounceMs?: number
+}
+
 export interface DataTableProps<TData, TValue = unknown>
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> {
   /**
@@ -102,6 +129,11 @@ export interface DataTableProps<TData, TValue = unknown>
    * Extra controls placed next to the search box
    */
   toolbar?: React.ReactNode
+  /**
+   * Let your server do the sorting, filtering and paging. `data` is then just the
+   * current page. The table reports changes through `onStateChange`.
+   */
+  server?: DataTableServerOptions
 }
 
 /**
@@ -131,21 +163,74 @@ export function DataTable<TData, TValue = unknown>({
   getRowId,
   onSelectionChange,
   toolbar,
+  server,
   className,
   ...props
 }: DataTableProps<TData, TValue>) {
-  const [sorting, setSorting] = React.useState<SortingState>([])
+  const [localSorting, setLocalSorting] = React.useState<SortingState>([])
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([])
   const [columnVisibility, setColumnVisibility] = React.useState<VisibilityState>({})
   const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({})
+
+  const serverRef = React.useRef(server)
+  serverRef.current = server
+  const sorting = server ? server.state.sorting : localSorting
+  const pageSizeValue = server ? server.state.pageSize : pageSize
+
+  const resolve = <T,>(updater: T | ((old: T) => T), old: T): T =>
+    typeof updater === 'function' ? (updater as (old: T) => T)(old) : updater
+
+  // Typing in the filter box: debounce before asking the server
+  const [filterText, setFilterText] = React.useState(server?.state.filter ?? '')
+  React.useEffect(() => {
+    const current = serverRef.current
+    if (!current || filterText === current.state.filter) return
+    const timer = setTimeout(() => {
+      const latest = serverRef.current
+      if (latest) latest.onStateChange({ ...latest.state, filter: filterText, pageIndex: 0 })
+    }, current.debounceMs ?? 300)
+    return () => clearTimeout(timer)
+  }, [filterText])
+  // Keep the box in step when the server state is changed from outside
+  React.useEffect(() => {
+    if (server) setFilterText(server.state.filter)
+  }, [server?.state.filter]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const table = useReactTable({
     data,
     columns,
     getRowId,
-    state: { sorting, columnFilters, columnVisibility, rowSelection },
+    state: {
+      sorting,
+      columnFilters,
+      columnVisibility,
+      rowSelection,
+      ...(server ? { pagination: { pageIndex: server.state.pageIndex, pageSize: server.state.pageSize } } : {}),
+    },
     initialState: { pagination: { pageSize } },
-    onSortingChange: setSorting,
+    ...(server
+      ? {
+          manualPagination: true,
+          manualSorting: true,
+          manualFiltering: true,
+          pageCount: Math.max(Math.ceil(server.rowCount / Math.max(server.state.pageSize, 1)), 1),
+          onPaginationChange: (updater: unknown) => {
+            const s = serverRef.current!
+            const next = resolve(
+              updater as { pageIndex: number; pageSize: number } | ((o: { pageIndex: number; pageSize: number }) => { pageIndex: number; pageSize: number }),
+              { pageIndex: s.state.pageIndex, pageSize: s.state.pageSize }
+            )
+            // A new page size starts again from the first page
+            const pageIndex = next.pageSize !== s.state.pageSize ? 0 : next.pageIndex
+            s.onStateChange({ ...s.state, pageIndex, pageSize: next.pageSize })
+          },
+        }
+      : {}),
+    onSortingChange: (updater) => {
+      if (!server) return setLocalSorting(updater)
+      const s = serverRef.current!
+      s.onStateChange({ ...s.state, sorting: resolve(updater, s.state.sorting), pageIndex: 0 })
+    },
     onColumnFiltersChange: setColumnFilters,
     onColumnVisibilityChange: setColumnVisibility,
     onRowSelectionChange: setRowSelection,
@@ -164,9 +249,10 @@ export function DataTable<TData, TValue = unknown>({
   const hasSelection = table.getAllLeafColumns().some((column) => column.id === 'select')
   const filterCol = filterColumn ? table.getColumn(filterColumn) : undefined
   const hideable = table.getAllLeafColumns().filter((column) => column.getCanHide())
-  const { pageIndex, pageSize: size } = table.getState().pagination
+  const { pageIndex } = table.getState().pagination
+  const size = pageSizeValue
   const pageCount = Math.max(table.getPageCount(), 1)
-  const filteredCount = table.getFilteredRowModel().rows.length
+  const filteredCount = server ? server.rowCount : table.getFilteredRowModel().rows.length
 
   return (
     <div className={cn('w-full space-y-4', className)} {...props}>
@@ -176,8 +262,10 @@ export function DataTable<TData, TValue = unknown>({
             <Input
               aria-label={filterPlaceholder}
               placeholder={filterPlaceholder}
-              value={(filterCol.getFilterValue() as string) ?? ''}
-              onChange={(event) => filterCol.setFilterValue(event.target.value)}
+              value={server ? filterText : ((filterCol.getFilterValue() as string) ?? '')}
+              onChange={(event) =>
+                server ? setFilterText(event.target.value) : filterCol.setFilterValue(event.target.value)
+              }
               className="h-9 max-w-xs"
             />
           )}
@@ -208,7 +296,7 @@ export function DataTable<TData, TValue = unknown>({
         </div>
       )}
 
-      <div className="rounded-md border">
+      <div className={cn('rounded-md border transition-opacity', server?.loading && 'opacity-60')} aria-busy={server?.loading || undefined}>
         <Table aria-label={caption}>
           <TableHeader>
             {table.getHeaderGroups().map((group) => (
@@ -250,6 +338,7 @@ export function DataTable<TData, TValue = unknown>({
 
       <div className="flex flex-wrap items-center justify-between gap-4 text-sm">
         <p className="text-muted-foreground" aria-live="polite">
+          {server?.loading ? 'Loading... ' : ''}
           {hasSelection
             ? `${table.getSelectedRowModel().rows.length} of ${filteredCount} row(s) selected.`
             : `${filteredCount} row(s).`}

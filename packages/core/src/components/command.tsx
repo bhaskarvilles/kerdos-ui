@@ -4,7 +4,7 @@
  */
 'use client'
 import * as React from 'react'
-import { Command as CommandPrimitive } from 'cmdk'
+import { Command as CommandPrimitive, useCommandState } from 'cmdk'
 import { Search } from 'lucide-react'
 import { cn } from '../lib/utils'
 import {
@@ -176,22 +176,25 @@ export const CommandGroup = React.forwardRef<
 ))
 CommandGroup.displayName = 'CommandGroup'
 
-export interface CommandSeparatorProps
-  extends React.ComponentPropsWithoutRef<typeof CommandPrimitive.Separator> {}
+export interface CommandSeparatorProps extends React.HTMLAttributes<HTMLDivElement> {
+  /**
+   * Keep the separator visible while the user is searching
+   * @default false
+   */
+  alwaysRender?: boolean
+}
 
 /**
- * Visual divider between groups
+ * Visual divider between groups. It is presentational, because a listbox may only
+ * contain options and groups, and it hides while searching like cmdk's own separator.
  */
-export const CommandSeparator = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.Separator>,
-  CommandSeparatorProps
->(({ className, ...props }, ref) => (
-  <CommandPrimitive.Separator
-    ref={ref}
-    className={cn('-mx-1 h-px bg-border', className)}
-    {...props}
-  />
-))
+export const CommandSeparator = React.forwardRef<HTMLDivElement, CommandSeparatorProps>(
+  ({ className, alwaysRender = false, ...props }, ref) => {
+    const searching = useCommandState((state) => state.search.length > 0)
+    if (searching && !alwaysRender) return null
+    return <div ref={ref} role="presentation" aria-hidden="true" className={cn('-mx-1 h-px bg-border', className)} {...props} />
+  }
+)
 CommandSeparator.displayName = 'CommandSeparator'
 
 export interface CommandItemProps
@@ -207,7 +210,7 @@ export const CommandItem = React.forwardRef<
   <CommandPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none data-[disabled=true]:pointer-events-none data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+      "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none data-[disabled=true]:pointer-events-none data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground data-[selected=true]:[&_[data-slot=shortcut]]:text-accent-foreground data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
       className
     )}
     {...props}
@@ -224,6 +227,7 @@ export function CommandShortcut({
 }: React.HTMLAttributes<HTMLSpanElement>) {
   return (
     <span
+      data-slot="shortcut"
       className={cn(
         'ml-auto text-xs tracking-widest text-muted-foreground',
         className
