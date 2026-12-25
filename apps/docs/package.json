@@ -7,9 +7,11 @@
     "build": "node ../../scripts/build-registry.mjs && next build",
     "start": "next start",
     "lint": "next lint",
-    "deploy": "pnpm run build && wrangler deploy"
+    "deploy": "pnpm run build && wrangler deploy",
+    "type-check": "tsc --noEmit"
   },
   "dependencies": {
+    "@hookform/resolvers": "^5.9.2",
     "@kerdosui/react": "workspace:*",
     "@kerdosui/tokens": "workspace:*",
     "clsx": "^2.1.0",
@@ -19,7 +21,8 @@
     "react-dom": "^18.2.0",
     "server-only": "^0.0.1",
     "shiki": "^4.6.1",
-    "tailwind-merge": "^2.2.0"
+    "tailwind-merge": "^2.2.0",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

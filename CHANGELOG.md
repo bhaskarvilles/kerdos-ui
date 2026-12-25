@@ -5,6 +5,19 @@ All notable changes to Kerdos UI will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-12-25
+
+### Added
+- `Form` parts for react-hook-form (`Form`, `FormField`, `FormItem`, `FormLabel`, `FormControl`, `FormDescription`, `FormMessage`, `useFormField`) with linked labels, descriptions and `role="alert"` errors
+- `DataTable` built on TanStack Table v8: sorting, column filter, pagination, row selection, column visibility, plus `DataTableColumnHeader` and `createSelectColumn`
+- `Calendar` (react-day-picker v9) and `DatePicker`
+- `Stepper` (horizontal and vertical, optional click to jump) and `Timeline`
+- Docs pages and examples for all of them, including a Form example that validates with Zod
+- A `type-check` script for the docs app, so examples are type-checked in CI
+
+### Fixed
+- `DatePicker` now honours `calendarProps.defaultMonth`
+
 ## [0.6.0] - 2026-12-22
 
 ### Added
@@ -143,7 +156,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Contributing guidelines (CONTRIBUTING.md)
 - MIT License
 
-[unreleased]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.6.0...HEAD
+[unreleased]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.3.0...v0.4.0
