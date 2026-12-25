@@ -54,6 +54,10 @@ export default function CliPage() {
         </li>
       </UL>
       <P>
+        The commands below use the short name <Code>kerdos</Code>. It is the same program as{' '}
+        <Code>@kerdosui/cli</Code>, so <Code>npx @kerdosui/cli add button</Code> works too.
+      </P>
+      <P>
         The CLI needs Node 18 or newer, a project with <A href="https://v3.tailwindcss.com">Tailwind CSS 3.4</A>, and
         React 18. It works with Next.js, Vite and Remix.
       </P>

@@ -3,9 +3,11 @@
 Add [Kerdos UI](https://ui.kerdos.in) components to your project as source code.
 
 ```bash
-npx @kerdosui/cli@latest init
-npx @kerdosui/cli@latest add button card dialog
+npx kerdos@latest init
+npx kerdos@latest add button card dialog
 ```
+
+`kerdos` is the short name for this package. `npx @kerdosui/cli@latest ...` does exactly the same thing, and both are released together at the same version.
 
 The command is `kerdos` once installed. It works with Next.js, Vite and Remix, and needs Node 18+, React 18 and Tailwind CSS 3.4.
 

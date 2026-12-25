@@ -57,7 +57,7 @@ export function isValidConfig(value: unknown): value is KerdosConfig {
 export async function readConfig(cwd: string): Promise<KerdosConfig> {
   const file = path.join(cwd, CONFIG_FILE)
   if (!existsSync(file)) {
-    throw new CliError(`${CONFIG_FILE} not found in ${cwd}.`, 'Run "npx @kerdosui/cli init" first.')
+    throw new CliError(`${CONFIG_FILE} not found in ${cwd}.`, 'Run "npx kerdos init" first.')
   }
   let parsed: unknown
   try {
@@ -68,7 +68,7 @@ export async function readConfig(cwd: string): Promise<KerdosConfig> {
   if (!isValidConfig(parsed)) {
     throw new CliError(
       `${CONFIG_FILE} is missing required fields (registry, tailwind.css, aliases, paths).`,
-      'Fix the file or delete it and run "npx @kerdosui/cli init" again.'
+      'Fix the file or delete it and run "npx kerdos init" again.'
     )
   }
   return parsed

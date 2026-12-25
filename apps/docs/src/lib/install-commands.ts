@@ -15,9 +15,9 @@ export function installCommands(packages: string, dev = false): InstallCommands 
 /** Build commands that run the CLI with each package manager's runner */
 export function cliCommands(args: string): InstallCommands {
   return {
-    pnpm: `pnpm dlx @kerdosui/cli@latest ${args}`,
-    npm: `npx @kerdosui/cli@latest ${args}`,
-    yarn: `yarn dlx @kerdosui/cli@latest ${args}`,
-    bun: `bunx --bun @kerdosui/cli@latest ${args}`,
+    pnpm: `pnpm dlx kerdos@latest ${args}`,
+    npm: `npx kerdos@latest ${args}`,
+    yarn: `yarn dlx kerdos@latest ${args}`,
+    bun: `bunx --bun kerdos@latest ${args}`,
   }
 }

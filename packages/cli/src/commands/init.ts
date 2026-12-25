@@ -163,5 +163,5 @@ export async function init(options: InitOptions) {
   logger.info(pc.bold('Next steps'))
   for (const line of nextSteps(framework, alias)) logger.info(`  ${line}`)
   logger.break()
-  logger.info(`Then add components: ${pc.cyan('npx @kerdosui/cli add button card')}`)
+  logger.info(`Then add components: ${pc.cyan('npx kerdos add button card')}`)
 }
