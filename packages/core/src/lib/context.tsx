@@ -164,13 +164,11 @@ export function KerdosProvider({
     setModeState(newMode)
   }, [])
 
+  // Flip what the user sees. From "system" this picks the opposite of the
+  // system preference, so the first click always changes the page.
   const toggleMode = React.useCallback(() => {
-    setModeState((prev) => {
-      if (prev === 'system') return 'light'
-      if (prev === 'light') return 'dark'
-      return 'light'
-    })
-  }, [])
+    setModeState(resolvedMode === 'dark' ? 'light' : 'dark')
+  }, [resolvedMode])
 
   const value = React.useMemo(
     () => ({

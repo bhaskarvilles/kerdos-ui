@@ -33,7 +33,7 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProp
         ref={ref}
         data-size={size}
         className={cn(
-          'w-full min-w-0 appearance-none rounded-md border border-input bg-transparent px-3 pr-9 text-sm shadow-sm outline-none transition-colors',
+          'w-full min-w-0 appearance-none rounded-md border border-input bg-transparent px-3 pr-9 text-sm shadow-xs outline-hidden transition-colors',
           'focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed aria-invalid:border-destructive',
           size === 'sm' ? 'h-9' : 'h-10',
           className

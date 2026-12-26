@@ -129,7 +129,7 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
               aria-haspopup="listbox"
               disabled={disabled}
               className={cn(
-                'flex h-10 w-[240px] items-center justify-between gap-2 rounded-md border border-input bg-transparent px-3 py-2 text-left text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
+                'flex h-10 w-[240px] items-center justify-between gap-2 rounded-md border border-input bg-transparent px-3 py-2 text-left text-sm shadow-xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
                 clearable && value && 'pr-14',
                 className
               )}
@@ -186,7 +186,7 @@ export const Combobox = React.forwardRef<HTMLButtonElement, ComboboxProps>(
             type="button"
             aria-label="Clear selection"
             onClick={() => commit('')}
-            className="absolute right-8 top-1/2 -translate-y-1/2 rounded-sm p-1 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="absolute right-8 top-1/2 -translate-y-1/2 rounded-sm p-1 text-muted-foreground hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

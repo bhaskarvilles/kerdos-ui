@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { add } from '../commands/add'
+import { create } from '../commands/create'
 import { diff } from '../commands/diff'
 import { init } from '../commands/init'
 import { list } from '../commands/list'
@@ -9,7 +10,8 @@ import { update } from '../commands/update'
 import { readConfig } from '../utils/config'
 import { CliError } from '../utils/logger'
 import { fetchIndex, fetchItem, resolveTree } from '../utils/registry'
-import { buildRegistry, makeProject, write } from './helpers'
+import { TEMPLATES } from '../templates'
+import { buildRegistry, makeProject, tempDir, write } from './helpers'
 
 let registry: string
 
@@ -67,15 +69,15 @@ describe('built registry', () => {
 })
 
 describe('init', () => {
-  it('writes config, patches tailwind and css, and installs core files', async () => {
+  it('writes config, adds the theme to the css, and installs core files', async () => {
     const dir = makeProject()
     await init({ cwd: dir, yes: true, install: false, registry })
 
     const config = await readConfig(dir)
     expect(config.aliases.components).toBe('@/components/ui')
     expect(config.paths.components).toBe('src/components/ui')
-    expect(read(dir, 'tailwind.config.js')).toContain("presets: [require('@kerdosui/tokens/tailwind')]")
-    expect(read(dir, 'src/app/globals.css').startsWith("@import '@kerdosui/tokens/css';")).toBe(true)
+    expect(config.tailwind).toEqual({ css: 'src/app/globals.css' })
+    expect(read(dir, 'src/app/globals.css')).toBe("@import 'tailwindcss';\n@import '@kerdosui/tokens/theme.css';\n")
     for (const f of ['src/lib/utils.ts', 'src/lib/variants.ts', 'src/lib/context.tsx']) {
       expect(existsSync(path.join(dir, f)), f).toBe(true)
     }
@@ -85,13 +87,14 @@ describe('init', () => {
     const dir = makeProject()
     await init({ cwd: dir, yes: true, install: false, registry })
     await expect(init({ cwd: dir, yes: true, install: false, registry })).rejects.toThrow(/already exists/)
-    await expect(init({ cwd: dir, yes: true, install: false, registry, force: true })).resolves.toBeUndefined()
+    await expect(init({ cwd: dir, yes: true, install: false, registry, force: true })).resolves.toBeDefined()
   })
 
-  it('requires Tailwind 3', async () => {
-    await expect(init({ cwd: makeProject({ tailwind: '^4.0.0' }), yes: true, install: false, registry })).rejects.toThrow(
-      /not supported/
+  it('requires Tailwind 4', async () => {
+    await expect(init({ cwd: makeProject({ tailwind: '^3.4.1' }), yes: true, install: false, registry })).rejects.toThrow(
+      /not supported[\s\S]*/
     )
+    await expect(init({ cwd: makeProject({ tailwind: 'latest' }), yes: true, install: false, registry })).resolves.toBeDefined()
     const dir = makeProject()
     write(dir, 'package.json', JSON.stringify({ name: 'x', dependencies: { react: '18' } }))
     await expect(init({ cwd: dir, yes: true, install: false, registry })).rejects.toThrow(/Tailwind CSS was not found/)
@@ -189,7 +192,7 @@ describe('blocks', () => {
     expect(code).toMatch(/import \{[^}]*StatCard[^}]*\} from '@\/components\/ui\/stat-card'/)
     expect(code).toMatch(/import \{[^}]*\bChart\b[^}]*\} from '@\/components\/ui\/chart'/)
     expect(item.registryDependencies).toEqual(expect.arrayContaining(['chart', 'stat-card', 'table', 'dropdown-menu']))
-    expect(item.dependencies).toContain('lucide-react@^0.309.0')
+    expect(item.dependencies).toContain('lucide-react@^1.96.0')
   })
 
   it('keeps every statement on its own line after rewriting imports', async () => {
@@ -305,5 +308,58 @@ describe('list, diff and update', () => {
     await update(['button'], { cwd: dir, install: false })
     log.mockRestore()
     expect(read(dir, file)).toContain('// keep me')
+  })
+})
+
+describe('create', () => {
+  const quiet = () => vi.spyOn(console, 'log').mockImplementation(() => {})
+
+  it.each(TEMPLATES.map((t) => [t.name] as const))('writes a %s project with Kerdos set up', async (name) => {
+    const log = quiet()
+    const cwd = tempDir()
+    await create({ cwd, dir: 'my app', template: name, install: false, registry })
+    log.mockRestore()
+    const dir = path.join(cwd, 'my app')
+
+    const config = await readConfig(dir)
+    const base = name === 'react-router' ? 'app' : 'src'
+    expect(config.paths.components).toBe(`${base}/components/ui`)
+    expect(config.aliases.components).toBe('@/components/ui')
+    for (const f of ['components/ui/button.tsx', 'components/ui/theme-toggle.tsx', 'lib/utils.ts', 'lib/context.tsx']) {
+      expect(existsSync(path.join(dir, base, f)), f).toBe(true)
+    }
+    expect(read(dir, config.tailwind.css)).toBe("@import 'tailwindcss';\n@import '@kerdosui/tokens/theme.css';\n")
+
+    // Registry packages are in package.json, so a plain install brings in everything
+    const pkg = JSON.parse(read(dir, 'package.json'))
+    expect(pkg.name).toBe('my-app')
+    for (const dep of ['@kerdosui/tokens', '@radix-ui/react-slot', 'class-variance-authority', 'clsx', 'lucide-react', 'tailwind-merge']) {
+      expect(pkg.dependencies[dep], dep).toBeTruthy()
+    }
+  })
+
+  it('refuses a folder that is not empty', async () => {
+    const cwd = tempDir()
+    write(cwd, 'app/index.js', '')
+    await expect(create({ cwd, dir: 'app', template: 'next', install: false, registry })).rejects.toThrow(/not empty/)
+  })
+
+  it('explains that non-React frameworks are not supported', async () => {
+    await expect(create({ cwd: tempDir(), dir: 'x', template: 'vue', install: false, registry })).rejects.toThrow(
+      /React library, so Vue is not supported/
+    )
+    await expect(create({ cwd: tempDir(), dir: 'x', template: 'ember', install: false, registry })).rejects.toThrow(
+      /Unknown template/
+    )
+  })
+
+  it('runs from init in an empty folder', async () => {
+    const log = quiet()
+    const cwd = tempDir()
+    write(cwd, '.git/HEAD', '')
+    await init({ cwd, yes: true, template: 'vite', install: false, registry })
+    log.mockRestore()
+    expect(existsSync(path.join(cwd, 'vite.config.ts'))).toBe(true)
+    expect((await readConfig(cwd)).tailwind.css).toBe('src/index.css')
   })
 })

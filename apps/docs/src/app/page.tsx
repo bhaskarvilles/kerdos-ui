@@ -94,7 +94,7 @@ export default function Home() {
 
       <section className="mx-auto flex max-w-[980px] flex-col items-center gap-4 px-4 py-20 text-center">
         <h2 className="text-3xl font-bold tracking-tight">Start building</h2>
-        <p className="text-muted-foreground">Install the package, add the Tailwind preset and wrap your app. It takes about two minutes.</p>
+        <p className="text-muted-foreground">Start a new app with <code className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-sm">npx kerdos create</code>, or add one CSS import to an existing Tailwind CSS 4 project.</p>
         <Button size="lg" asChild>
           <Link href="/docs/installation">Read the installation guide</Link>
         </Button>

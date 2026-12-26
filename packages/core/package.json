@@ -1,6 +1,6 @@
 {
   "name": "@kerdosui/react",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "The Advantage Stack — UI for teams that ship the future",
   "keywords": [
     "react",
@@ -30,8 +30,9 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
     },
-    "./css": "./dist/tokens.css",
-    "./tailwind": "./tailwind-preset.js",
+    "./css": "./dist/styles.css",
+    "./theme.css": "./dist/theme.css",
+    "./tokens.css": "./dist/tokens.css",
     "./server": {
       "types": "./dist/server.d.ts",
       "import": "./dist/server.mjs",
@@ -40,7 +41,6 @@
   },
   "files": [
     "dist",
-    "tailwind-preset.js",
     "README.md"
   ],
   "scripts": {
@@ -83,13 +83,14 @@
     "clsx": "^2.1.0",
     "cmdk": "^1.1.1",
     "embla-carousel-react": "^8.6.0",
-    "lucide-react": "^0.309.0",
+    "lucide-react": "^1.96.0",
     "react-day-picker": "^9.14.0",
     "react-hook-form": "^7.94.0",
     "react-resizable-panels": "^2",
     "sonner": "^2.0.8",
-    "tailwind-merge": "^2.2.0",
-    "vaul": "^1.1.2"
+    "tailwind-merge": "^3.3.0",
+    "vaul": "^1.1.2",
+    "tw-animate-css": "^1.5.0"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",
@@ -106,9 +107,9 @@
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "tailwindcss": "^3.4.0"
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "tailwindcss": "^4.0.0"
   },
   "publishConfig": {
     "access": "public"

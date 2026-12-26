@@ -73,7 +73,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(
         <div className="overflow-auto" style={maxHeight ? { maxHeight } : undefined}>
           {html ? (
             <div
-              className="p-4 text-[0.8125rem] leading-6 [&_pre]:!bg-transparent [&_pre]:m-0"
+              className="p-4 text-[0.8125rem] leading-6 [&_pre]:bg-transparent! [&_pre]:m-0"
               dangerouslySetInnerHTML={{ __html: html }}
             />
           ) : (

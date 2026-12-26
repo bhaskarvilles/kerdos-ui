@@ -120,7 +120,7 @@ export const Stepper = React.forwardRef<HTMLOListElement, StepperProps>(
                   type="button"
                   onClick={() => onStepClick?.(index)}
                   className={cn(
-                    'relative z-10 flex rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                    'relative z-10 flex rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring',
                     vertical ? 'gap-3 text-left' : 'flex-col items-center'
                   )}
                 >

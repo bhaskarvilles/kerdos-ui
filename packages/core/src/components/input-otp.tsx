@@ -181,7 +181,7 @@ export const InputOTPSlot = React.forwardRef<HTMLDivElement, React.HTMLAttribute
         data-active={active || undefined}
         data-filled={char ? true : undefined}
         className={cn(
-          'relative flex h-10 w-10 items-center justify-center border-y border-r border-input text-sm shadow-sm transition-all first:rounded-l-md first:border-l last:rounded-r-md',
+          'relative flex h-10 w-10 items-center justify-center border-y border-r border-input text-sm shadow-xs transition-all first:rounded-l-md first:border-l last:rounded-r-md',
           active && 'z-10 ring-2 ring-ring',
           className
         )}

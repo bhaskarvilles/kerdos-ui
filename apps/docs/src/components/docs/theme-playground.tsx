@@ -145,7 +145,7 @@ export function ThemePlayground() {
                 aria-checked={theme === name}
                 onClick={() => setTheme(name)}
                 className={cn(
-                  'flex items-center gap-3 rounded-lg border p-2.5 text-left text-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  'flex items-center gap-3 rounded-lg border p-2.5 text-left text-sm transition-colors hover:bg-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring',
                   theme === name && 'border-primary bg-accent'
                 )}
               >

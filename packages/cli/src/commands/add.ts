@@ -6,7 +6,8 @@ import prompts from 'prompts'
 import { readConfig, targetDir, type KerdosConfig } from '../utils/config'
 import { installPackages, missingDependencies } from '../utils/install'
 import { CliError, logger } from '../utils/logger'
-import { detectPackageManager, readPackageJson } from '../utils/project'
+import { dependencyRange, detectPackageManager, readPackageJson } from '../utils/project'
+import { tailwindMajor } from '../utils/tailwind'
 import { fetchIndex, resolveTree, type RegistryItem } from '../utils/registry'
 import { normalize, transformImports } from '../utils/transform'
 
@@ -111,6 +112,12 @@ export async function installItems(names: string[], options: AddOptions, config?
 export async function add(names: string[], options: AddOptions) {
   const config = await readConfig(options.cwd)
   const registry = options.registry ?? config.registry
+
+  const major = tailwindMajor(dependencyRange(await readPackageJson(options.cwd), 'tailwindcss'))
+  if (major !== undefined && major < 4) {
+    logger.warn('Components from the registry are written for Tailwind CSS 4, and this project uses Tailwind CSS 3.')
+    logger.warn('Upgrade with "npx @tailwindcss/upgrade", or use "npx kerdos@0.9" to keep Tailwind CSS 3.')
+  }
 
   let requested = names
   if (options.all) {

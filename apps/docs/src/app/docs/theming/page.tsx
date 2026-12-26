@@ -32,8 +32,8 @@ export default function ThemingPage() {
       <H2>How it works</H2>
       <P>
         Colors are stored as bare HSL channels, for example <Code>--primary: 239 84% 67%</Code>.
-        The Tailwind preset wraps them as <Code>hsl(var(--primary) / &lt;alpha-value&gt;)</Code>, so
-        utilities such as <Code>bg-primary/50</Code> work. Setting a variable on any element
+        The theme maps them to Tailwind colors as <Code>--color-primary: hsl(var(--primary))</Code>, so utilities
+        such as <Code>bg-primary/50</Code> work. Setting a variable on any element
         re-themes everything inside it.
       </P>
 

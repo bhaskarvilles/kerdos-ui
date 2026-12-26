@@ -22,7 +22,7 @@ export async function CodeBlock({ code, lang = 'tsx', title, className, maxHeigh
         </figcaption>
       )}
       <div
-        className="overflow-auto p-4 [&_pre]:!bg-transparent"
+        className="overflow-auto p-4 [&_pre]:bg-transparent!"
         style={maxHeight ? { maxHeight } : undefined}
         dangerouslySetInnerHTML={{ __html: html }}
       />

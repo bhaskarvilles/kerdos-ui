@@ -34,11 +34,10 @@ export function makeProject(options: { tailwind?: string; src?: boolean } = {}) 
     'package.json',
     JSON.stringify({
       name: 'fixture',
-      dependencies: { next: '15.0.0', react: '^18.2.0', tailwindcss: options.tailwind ?? '^3.4.1', 'lucide-react': '^0.309.0' },
+      dependencies: { next: '16.0.0', react: '^19.2.0', tailwindcss: options.tailwind ?? '^4.3.5', 'lucide-react': '^1.96.0' },
     })
   )
   write(dir, 'tsconfig.json', '{\n // comment\n "compilerOptions": { "paths": { "@/*": ["./src/*"], }, },\n}')
-  write(dir, 'tailwind.config.js', "module.exports = {\n  content: ['./src/**/*.{ts,tsx}'],\n}\n")
-  write(dir, 'src/app/globals.css', '@tailwind base;\n@tailwind utilities;\n')
+  write(dir, 'src/app/globals.css', "@import 'tailwindcss';\n")
   return dir
 }

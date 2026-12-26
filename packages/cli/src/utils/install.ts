@@ -20,7 +20,15 @@ export function installCommand(pm: PackageManager, packages: string[], dev = fal
 
 export function installPackages(pm: PackageManager, packages: string[], cwd: string, dev = false): Promise<void> {
   if (packages.length === 0) return Promise.resolve()
-  const [command, args] = installCommand(pm, packages, dev)
+  return run(...installCommand(pm, packages, dev), cwd)
+}
+
+/** Install everything in package.json */
+export function installAll(pm: PackageManager, cwd: string): Promise<void> {
+  return run(pm, ['install'], cwd)
+}
+
+function run(command: string, args: string[], cwd: string): Promise<void> {
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, { cwd, stdio: 'inherit', shell: process.platform === 'win32' })
     child.on('error', reject)

@@ -157,7 +157,7 @@ export const MultiSelect = React.forwardRef<HTMLButtonElement, MultiSelectProps>
           <div
             ref={container}
             className={cn(
-              'flex min-h-10 w-full items-center gap-1 rounded-md border border-input bg-transparent px-2 py-1 text-sm shadow-sm focus-within:ring-2 focus-within:ring-ring',
+              'flex min-h-10 w-full items-center gap-1 rounded-md border border-input bg-transparent px-2 py-1 text-sm shadow-xs focus-within:ring-2 focus-within:ring-ring',
               disabled && 'cursor-not-allowed opacity-50',
               className
             )}
@@ -171,7 +171,7 @@ export const MultiSelect = React.forwardRef<HTMLButtonElement, MultiSelectProps>
                     disabled={disabled}
                     aria-label={`Remove ${labelOf(v)}`}
                     onClick={() => toggle(v)}
-                    className="rounded-sm p-0.5 hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="rounded-sm p-0.5 hover:bg-foreground/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <X className="h-3 w-3" aria-hidden="true" />
                   </button>
@@ -188,7 +188,7 @@ export const MultiSelect = React.forwardRef<HTMLButtonElement, MultiSelectProps>
                   aria-haspopup="listbox"
                   disabled={disabled}
                   className={cn(
-                    'flex h-8 min-w-[4rem] flex-1 items-center justify-between rounded-sm px-1 text-left focus-visible:outline-none',
+                    'flex h-8 min-w-[4rem] flex-1 items-center justify-between rounded-sm px-1 text-left focus-visible:outline-hidden',
                     selected.length > 0 && 'text-muted-foreground'
                   )}
                   {...aria}
@@ -205,7 +205,7 @@ export const MultiSelect = React.forwardRef<HTMLButtonElement, MultiSelectProps>
                 type="button"
                 aria-label="Clear selection"
                 onClick={() => setSelected([])}
-                className="rounded-sm p-1 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="rounded-sm p-1 text-muted-foreground hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

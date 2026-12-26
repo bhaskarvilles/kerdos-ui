@@ -1,6 +1,6 @@
 {
   "name": "@kerdosui/cli",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "CLI for Kerdos UI. Add components to your project as source code.",
   "keywords": [
     "kerdos",

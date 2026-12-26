@@ -38,11 +38,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" className={cn(sans.variable, mono.variable, 'dark')} suppressHydrationWarning>
       <head>
         <ThemeScript defaultMode="dark" />
       </head>
-      <body className={cn(sans.variable, mono.variable, 'min-h-screen font-sans')}>
+      <body className="min-h-screen font-sans">
         <KerdosProvider defaultTheme="kerdos" defaultMode="dark">
           <div className="relative flex min-h-screen flex-col">
             <SiteHeader />

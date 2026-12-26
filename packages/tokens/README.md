@@ -10,11 +10,22 @@ npm install @kerdosui/tokens
 
 ## Usage
 
-### CSS
+### Tailwind CSS 4
+
+```css
+@import 'tailwindcss';
+@import '@kerdosui/tokens/theme.css';
+```
+
+`theme.css` includes the token variables, maps them to Tailwind colors (`bg-primary`, `text-muted-foreground`, ...), radii and animations, and adds a `dark` variant driven by the `.dark` class. Fonts use Tailwind's `--font-sans` and `--font-mono` variables.
+
+### Plain CSS
 
 ```css
 @import '@kerdosui/tokens/css';
 ```
+
+Only the variables, as bare HSL channels, for example `--primary: 243 75% 59%`. Use them as `hsl(var(--primary))`.
 
 ### JavaScript
 

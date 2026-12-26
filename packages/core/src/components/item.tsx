@@ -25,7 +25,7 @@ export const ItemSeparator = React.forwardRef<React.ElementRef<typeof Separator>
 ItemSeparator.displayName = 'ItemSeparator'
 
 const itemVariants = cva(
-  'group/item flex flex-wrap items-center rounded-md border border-transparent text-sm outline-none transition-colors duration-100 focus-visible:ring-2 focus-visible:ring-ring [a]:transition-colors [a]:hover:bg-accent/50',
+  'group/item flex flex-wrap items-center rounded-md border border-transparent text-sm outline-hidden transition-colors duration-100 focus-visible:ring-2 focus-visible:ring-ring [a]:transition-colors [a]:hover:bg-accent/50',
   {
     variants: {
       variant: {

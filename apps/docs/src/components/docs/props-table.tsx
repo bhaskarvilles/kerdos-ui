@@ -58,7 +58,7 @@ export function KeyboardTable({ rows }: { rows: { keys: string; description: str
                 {row.keys.split(' / ').map((key, i) => (
                   <span key={key}>
                     {i > 0 && <span className="mx-1 text-muted-foreground">/</span>}
-                    <kbd className="rounded border bg-muted px-1.5 py-0.5 font-mono text-xs">{key}</kbd>
+                    <kbd className="rounded-sm border bg-muted px-1.5 py-0.5 font-mono text-xs">{key}</kbd>
                   </span>
                 ))}
               </td>

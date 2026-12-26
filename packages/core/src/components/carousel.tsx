@@ -232,7 +232,7 @@ export const CarouselDots = React.forwardRef<HTMLDivElement, React.HTMLAttribute
             aria-current={i === selected ? 'true' : undefined}
             onClick={() => api?.scrollTo(i)}
             className={cn(
-              'h-2 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              'h-2 rounded-full transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring',
               i === selected ? 'w-6 bg-primary' : 'w-2 bg-muted-foreground/40 hover:bg-muted-foreground/70'
             )}
           />

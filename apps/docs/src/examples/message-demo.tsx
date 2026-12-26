@@ -10,8 +10,8 @@ export default function MessageDemo() {
       <Message from="assistant">
         <MessageAvatar name="Kerdos" />
         <MessageContent>
-          Call <code className="rounded bg-muted px-1 font-mono text-xs">setTheme(&apos;verdant&apos;)</code> from{' '}
-          <code className="rounded bg-muted px-1 font-mono text-xs">useKerdosTheme()</code>.
+          Call <code className="rounded-sm bg-muted px-1 font-mono text-xs">setTheme(&apos;verdant&apos;)</code> from{' '}
+          <code className="rounded-sm bg-muted px-1 font-mono text-xs">useKerdosTheme()</code>.
         </MessageContent>
       </Message>
       <Message from="assistant">

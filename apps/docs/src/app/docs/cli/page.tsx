@@ -58,18 +58,26 @@ export default function CliPage() {
         <Code>@kerdosui/cli</Code>, so <Code>npx @kerdosui/cli add button</Code> works too.
       </P>
       <P>
-        The CLI needs Node 18 or newer, a project with <A href="https://v3.tailwindcss.com">Tailwind CSS 3.4</A>, and
-        React 18. It works with Next.js, Vite and Remix.
+        The CLI needs Node 18 or newer, a project with <A href="https://tailwindcss.com">Tailwind CSS 4</A>, and React
+        18 or 19. It works with Next.js, Vite, React Router (and Remix) and Astro. For a Tailwind CSS 3 project, use{' '}
+        <Code>kerdos@0.9</Code>.
       </P>
 
-      <H2>Quick start</H2>
+      <H2>New project</H2>
+      <InstallTabs commands={cliCommands('create my-app')} />
+      <P>
+        Asks for a framework, writes a starter with Tailwind CSS 4 and the theme set up, installs it, and adds a few
+        components to a sample page. Then run <Code>npm run dev</Code> inside the new folder.
+      </P>
+      <H2>Existing project</H2>
       <Steps>
         <H3>Initialise</H3>
         <InstallTabs commands={cliCommands('init')} />
         <P>
-          This detects your framework and package manager, writes <Code>kerdos.json</Code>, adds the Kerdos preset to
-          your Tailwind config, imports the theme variables in your global CSS and copies the core files{' '}
-          <Code>utils</Code>, <Code>variants</Code> and <Code>provider</Code>.
+          This detects your framework and package manager, writes <Code>kerdos.json</Code>, adds the Kerdos theme to
+          your global CSS right after <Code>@import &apos;tailwindcss&apos;</Code>, and copies the core files{' '}
+          <Code>utils</Code>, <Code>variants</Code> and <Code>provider</Code>. In an empty folder it offers to create a
+          project instead.
         </P>
         <H3>Add components</H3>
         <InstallTabs commands={cliCommands('add button card dialog')} />
@@ -88,13 +96,27 @@ export default function Page() {
       </Steps>
 
       <H2>Commands</H2>
-
+      <H3>create</H3>
+      <CodeBlock lang="bash" code="kerdos create [dir] [options]" />
+      <P>
+        Creates a project in <Code>dir</Code> (default <Code>kerdos-app</Code>), which must be empty or missing.
+      </P>
+      <Options
+        rows={[
+          ['-t, --template <name>', 'next, vite (alias react), react-router (alias remix) or astro.'],
+          ['-y, --yes', 'Use the defaults without asking: Next.js in ./kerdos-app.'],
+          ['--pm <manager>', 'npm, pnpm, yarn or bun. Defaults to the one running the command.'],
+          ['--no-install', 'Write the files, with every package listed in package.json, but do not install.'],
+          ...options,
+        ]}
+      />
       <H3>init</H3>
       <CodeBlock lang="bash" code="kerdos init [options]" />
       <Options
         rows={[
           ['-y, --yes', 'Accept the detected settings without asking.'],
           ['-f, --force', 'Overwrite an existing kerdos.json.'],
+          ['-t, --template <name>', 'In an empty folder, the starter to create.'],
           ['--no-install', 'Do not install npm packages.'],
           ...options,
         ]}
@@ -151,7 +173,7 @@ export default function Page() {
         code={`{
   "$schema": "https://ui.kerdos.in/schema.json",
   "registry": "https://ui.kerdos.in/r",
-  "tailwind": { "config": "tailwind.config.ts", "css": "src/app/globals.css" },
+  "tailwind": { "css": "src/app/globals.css" },
   "aliases": { "components": "@/components/ui", "lib": "@/lib", "hooks": "@/hooks" },
   "paths": { "components": "src/components/ui", "lib": "src/lib", "hooks": "src/hooks" }
 }`}

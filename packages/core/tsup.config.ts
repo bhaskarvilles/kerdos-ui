@@ -1,4 +1,5 @@
-import { copyFileSync } from 'node:fs'
+import { copyFileSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
 import { createRequire } from 'node:module'
 import { defineConfig } from 'tsup'
 
@@ -25,9 +26,17 @@ export default defineConfig([
     // The bundle is a single file, so per-file directives are dropped.
     // Mark the whole bundle as client code for Next.js App Router.
     banner: { js: "'use client'" },
-    // Ship the theme CSS with the package as @kerdosui/react/css
+    // Ship the Tailwind 4 theme with the package. @kerdosui/react/css is the
+    // theme plus an @source for the bundle, so Tailwind generates every class
+    // the components use.
     async onSuccess() {
-      copyFileSync(require.resolve('@kerdosui/tokens/css'), 'dist/tokens.css')
+      const tokensDir = path.dirname(require.resolve('@kerdosui/tokens/css'))
+      copyFileSync(path.join(tokensDir, 'tokens.css'), 'dist/tokens.css')
+      copyFileSync(path.join(tokensDir, 'theme.css'), 'dist/theme.css')
+      writeFileSync(
+        'dist/styles.css',
+        "/* Kerdos UI for Tailwind CSS 4. Import after 'tailwindcss'. */\n@import './theme.css';\n@source './index.mjs';\n@source './server.mjs';\n"
+      )
     },
   },
   {

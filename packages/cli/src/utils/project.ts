@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 
 export type PackageManager = 'pnpm' | 'npm' | 'yarn' | 'bun'
-export type Framework = 'next-app' | 'next-pages' | 'vite' | 'remix' | 'unknown'
+export type Framework = 'next-app' | 'next-pages' | 'vite' | 'remix' | 'astro' | 'unknown'
 
 export interface PackageJson {
   dependencies?: Record<string, string>
@@ -45,7 +45,8 @@ export function detectFramework(cwd: string, pkg: PackageJson | null): Framework
     const hasApp = existsSync(path.join(cwd, 'app')) || existsSync(path.join(cwd, 'src/app'))
     return hasApp ? 'next-app' : 'next-pages'
   }
-  if (hasDependency(pkg, '@remix-run/react') || hasDependency(pkg, 'react-router')) return 'remix'
+  if (hasDependency(pkg, 'astro')) return 'astro'
+  if (hasDependency(pkg, '@remix-run/react') || hasDependency(pkg, '@react-router/dev')) return 'remix'
   if (hasDependency(pkg, 'vite')) return 'vite'
   return 'unknown'
 }
@@ -55,13 +56,8 @@ export const frameworkLabel: Record<Framework, string> = {
   'next-pages': 'Next.js (Pages Router)',
   vite: 'Vite',
   remix: 'Remix / React Router',
+  astro: 'Astro',
   unknown: 'an unknown framework',
-}
-
-export function findTailwindConfig(cwd: string): string | undefined {
-  return ['tailwind.config.ts', 'tailwind.config.js', 'tailwind.config.mjs', 'tailwind.config.cjs'].find((f) =>
-    existsSync(path.join(cwd, f))
-  )
 }
 
 export function findCssFile(cwd: string, framework: Framework): string {
@@ -69,7 +65,8 @@ export function findCssFile(cwd: string, framework: Framework): string {
     'next-app': ['src/app/globals.css', 'app/globals.css', 'src/styles/globals.css', 'styles/globals.css'],
     'next-pages': ['src/styles/globals.css', 'styles/globals.css', 'src/globals.css'],
     vite: ['src/index.css', 'src/main.css', 'src/styles.css', 'src/App.css'],
-    remix: ['app/tailwind.css', 'app/globals.css', 'app/styles/tailwind.css', 'app/root.css'],
+    remix: ['app/app.css', 'app/tailwind.css', 'app/globals.css', 'app/styles/tailwind.css', 'app/root.css'],
+    astro: ['src/styles/global.css', 'src/styles/globals.css', 'src/global.css'],
     unknown: ['src/index.css', 'src/globals.css', 'app/globals.css', 'styles/globals.css'],
   }
   const found = candidates[framework].find((f) => existsSync(path.join(cwd, f)))

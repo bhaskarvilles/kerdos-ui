@@ -5,6 +5,24 @@ All notable changes to Kerdos UI will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.0] - 2026-12-26
+### Breaking
+- Kerdos UI now targets Tailwind CSS 4. The Tailwind preset (`@kerdosui/tokens/tailwind`, `@kerdosui/react/tailwind`) is gone, along with `tailwind.config.js` setup. Projects on Tailwind CSS 3 can stay on 0.9.
+- Package users: replace the preset and `@tailwind` directives with two imports in your global CSS: `@import 'tailwindcss';` then `@import '@kerdosui/react/css';`. `@kerdosui/react/css` is now the full Tailwind 4 theme plus an `@source` for the bundle, not just the variables.
+- CLI users: run `npx @tailwindcss/upgrade`, change `@import '@kerdosui/tokens/css'` to `@import '@kerdosui/tokens/theme.css'` after `@import 'tailwindcss'` (or rerun `kerdos init --force`), then `kerdos update` to get the Tailwind 4 class names.
+- Component classes use Tailwind 4 names: `shadow-xs`/`shadow-sm` for the old `shadow-sm`/`shadow`, `outline-hidden` for `outline-none`, and `rounded-sm` for bare `rounded`. Rendering matches 0.9: screenshots of all 79 docs pages in light and dark were compared pixel by pixel.
+- `tailwind-merge` 3 and `lucide-react` 1.x replace `tailwind-merge` 2 and `lucide-react` 0.309.
+### Added
+- `kerdos create [dir]`: writes a starter project for Next.js, Vite, React Router or Astro with Tailwind CSS 4, the `@/*` alias and `KerdosProvider` wired in, installs it in one step, and adds a starter page built from Kerdos components. `--template`, `--pm`, `--yes` and `--no-install` are supported. Vue, Svelte, Angular and other non-React frameworks get a clear error.
+- `kerdos init` in an empty folder offers to create a project (`--template` picks one).
+- `@kerdosui/tokens/theme.css`: the Tailwind 4 theme on its own, for CLI projects.
+- React 19 support: peer ranges now allow React 18 and 19, and every starter builds and type-checks with React 19.
+- `kerdos add` warns when the project still uses Tailwind CSS 3.
+- The CLI detects Astro and React Router framework mode, and puts React Router files in `app/`.
+### Fixed
+- `ThemeToggle` and `toggleMode()` did nothing on the first click in `system` mode on a light system; the toggle now flips the mode you see.
+- Nested `.dark` or `.light` regions use their own border color.
+- Docs: the mono font in code samples was the system font instead of Geist Mono.
 ## [0.9.0] - 2026-12-26
 ### Added
 - 12 new components: `ButtonGroup`, `InputGroup`, `InputOTP`, `Field`, `Empty`, `Item`, `NativeSelect`, `Combobox`, `Carousel` (with `CarouselDots`), `Resizable`, `Menubar` and `NavigationMenu`
@@ -189,6 +207,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - MIT License
 
 [unreleased]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.8.0...HEAD
+[0.10.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.7.0...v0.7.1

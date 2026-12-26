@@ -59,7 +59,7 @@ export function Calendar({ className, classNames, showOutsideDays = true, ...pro
         hidden: 'invisible',
         range_start: 'rounded-l-md',
         range_end: 'rounded-r-md',
-        range_middle: 'bg-accent [&>button]:!bg-accent [&>button]:!text-accent-foreground [&>button]:rounded-none',
+        range_middle: 'bg-accent [&>button]:bg-accent! [&>button]:text-accent-foreground! [&>button]:rounded-none',
         ...classNames,
       }}
       components={{

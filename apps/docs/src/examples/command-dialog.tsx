@@ -27,7 +27,7 @@ export default function CommandDialogDemo() {
     <>
       <p className="text-sm text-muted-foreground">
         Press{' '}
-        <kbd className="rounded border bg-muted px-1.5 font-mono text-xs">⌘J</kbd>{' '}
+        <kbd className="rounded-sm border bg-muted px-1.5 font-mono text-xs">⌘J</kbd>{' '}
         or{' '}
         <button className="underline" onClick={() => setOpen(true)}>
           click here

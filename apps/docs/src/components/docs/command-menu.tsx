@@ -56,7 +56,7 @@ export function CommandMenu() {
         <Search className="h-4 w-4 shrink-0" />
         <span className="hidden sm:inline">Search docs...</span>
         <span className="sr-only sm:hidden">Search docs</span>
-        <kbd className="pointer-events-none ml-auto hidden h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium sm:flex">
+        <kbd className="pointer-events-none ml-auto hidden h-5 select-none items-center gap-1 rounded-sm border bg-muted px-1.5 font-mono text-[10px] font-medium sm:flex">
           <span className="text-xs">⌘</span>K
         </kbd>
       </Button>

@@ -284,7 +284,7 @@ export const FileUpload = React.forwardRef<HTMLDivElement, FileUploadProps>(
             addFiles(Array.from(event.dataTransfer?.files ?? []))
           }}
           className={cn(
-            'flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-6 py-10 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            'flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed px-6 py-10 text-center transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring',
             dragging ? 'border-primary bg-primary/5' : 'border-input hover:bg-accent/40',
             disabled && 'cursor-not-allowed opacity-50 hover:bg-transparent'
           )}

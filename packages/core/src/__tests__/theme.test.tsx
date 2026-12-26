@@ -78,6 +78,30 @@ describe('KerdosProvider', () => {
     expect(root()).toHaveClass('dark')
   })
 
+  it.each([
+    ['dark', 'light'],
+    ['light', 'dark'],
+  ])('toggles from system mode on a %s system to %s on the first click', (system, expected) => {
+    const original = window.matchMedia
+    window.matchMedia = ((query: string) => ({
+      ...original(query),
+      matches: query === '(prefers-color-scheme: dark)' && system === 'dark',
+    })) as typeof window.matchMedia
+    try {
+      render(
+        <KerdosProvider defaultMode="system">
+          <ThemeToggle />
+        </KerdosProvider>
+      )
+      expect(root()).toHaveClass(system)
+      fireEvent.click(screen.getByRole('button', { name: 'Toggle theme' }))
+      expect(root()).toHaveClass(expected)
+      expect(root()).not.toHaveClass(system)
+    } finally {
+      window.matchMedia = original
+    }
+  })
+
   it('restores stored preferences', () => {
     localStorage.setItem(
       'kerdos-theme',

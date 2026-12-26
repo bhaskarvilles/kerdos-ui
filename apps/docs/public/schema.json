@@ -27,7 +27,7 @@
       "properties": {
         "config": {
           "type": "string",
-          "description": "Path to tailwind.config file."
+          "description": "Unused since 0.10 (Tailwind CSS 4 has no config file). Kept so older files stay valid."
         },
         "css": {
           "type": "string",

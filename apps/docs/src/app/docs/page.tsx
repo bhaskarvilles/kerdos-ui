@@ -47,8 +47,8 @@ export default function IntroductionPage() {
       <H2>Packages</H2>
       <UL>
         <li>
-          <Code>@kerdosui/react</Code>: the components, hooks, <Code>KerdosProvider</Code>, the
-          Tailwind preset and the theme CSS.
+          <Code>@kerdosui/react</Code>: the components, hooks, <Code>KerdosProvider</Code> and the
+          Tailwind CSS 4 theme (<Code>@kerdosui/react/css</Code>).
         </li>
         <li>
           <Code>@kerdosui/tokens</Code>: the design tokens as TypeScript and CSS, plus{' '}

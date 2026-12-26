@@ -3,7 +3,9 @@ import { isValidConfig, type KerdosConfig } from '../utils/config'
 import { installCommand, missingDependencies, packageNameOf } from '../utils/install'
 import { parseJsonc, detectPackageManager } from '../utils/project'
 import { suggest } from '../utils/registry'
-import { patchCss, patchTailwindConfig } from '../utils/tailwind'
+import { withDependencies } from '../commands/create'
+import { findTemplate, packageName, STARTER_COMPONENTS, TEMPLATES } from '../templates'
+import { patchCss, tailwindMajor } from '../utils/tailwind'
 import { normalize, transformImports } from '../utils/transform'
 import { makeProject, write, tempDir } from './helpers'
 
@@ -41,49 +43,93 @@ describe('transformImports', () => {
   })
 })
 
-describe('patchTailwindConfig', () => {
-  it('patches a CommonJS config', () => {
-    const result = patchTailwindConfig("module.exports = {\n  content: [],\n}\n")
-    expect(result.ok && result.changed).toBe(true)
-    expect(result.content).toContain("presets: [require('@kerdosui/tokens/tailwind')],")
+describe('patchCss', () => {
+  it('adds the theme right after the Tailwind import, once', () => {
+    const once = patchCss('@import "tailwindcss";\n\nbody { margin: 0; }\n')
+    expect(once.content).toBe('@import "tailwindcss";\n' + "@import '@kerdosui/tokens/theme.css';" + '\n\nbody { margin: 0; }\n')
+    expect(patchCss(once.content).changed).toBe(false)
   })
 
-  it('patches an ESM TypeScript config and adds the import', () => {
-    const source = "import type { Config } from 'tailwindcss'\n\nconst config: Config = {\n  content: [],\n}\nexport default config\n"
-    const result = patchTailwindConfig(source)
-    expect(result.content).toContain("import kerdosPreset from '@kerdosui/tokens/tailwind'")
-    expect(result.content).toContain('presets: [kerdosPreset],')
-    expect(result.content.indexOf('import kerdosPreset')).toBeGreaterThan(result.content.indexOf("import type"))
+  it('handles imports with options such as a prefix or layer', () => {
+    const result = patchCss("@import 'tailwindcss' prefix(tw);\n")
+    expect(result.content).toBe("@import 'tailwindcss' prefix(tw);\n@import '@kerdosui/tokens/theme.css';\n")
   })
 
-  it('patches `export default {` configs', () => {
-    const result = patchTailwindConfig("export default {\n  content: [],\n}\n")
-    expect(result.content).toContain('presets: [kerdosPreset],')
-    expect(result.content.startsWith("import kerdosPreset")).toBe(true)
+  it('adds the Tailwind import too when the file has none', () => {
+    expect(patchCss('body {}\n').content).toBe("@import 'tailwindcss';\n@import '@kerdosui/tokens/theme.css';\nbody {}\n")
   })
 
-  it('adds to an existing presets array', () => {
-    const result = patchTailwindConfig("module.exports = {\n  presets: [require('other')],\n}\n")
-    expect(result.content).toContain("presets: [require('@kerdosui/tokens/tailwind'), require('other')]")
+  it('replaces the pre-0.10 token import', () => {
+    const result = patchCss("@import '@kerdosui/tokens/css';\n@import 'tailwindcss';\n")
+    expect(result.content).toBe("@import 'tailwindcss';\n@import '@kerdosui/tokens/theme.css';\n")
   })
 
-  it('is idempotent', () => {
-    const once = patchTailwindConfig("module.exports = {\n}\n").content
-    const twice = patchTailwindConfig(once)
-    expect(twice.changed).toBe(false)
-    expect(twice.content).toBe(once)
+  it('leaves files that import the packaged styles alone', () => {
+    expect(patchCss("@import 'tailwindcss';\n@import '@kerdosui/react/css';\n").changed).toBe(false)
   })
 
-  it('reports files it does not understand', () => {
-    expect(patchTailwindConfig('const x = buildConfig()\n').ok).toBe(false)
+  it('refuses Tailwind 3 stylesheets', () => {
+    const result = patchCss('@tailwind base;\n@tailwind utilities;\n')
+    expect(result.ok).toBe(false)
+    expect(result.changed).toBe(false)
   })
 })
 
-describe('patchCss', () => {
-  it('prepends the import once', () => {
-    const once = patchCss('@tailwind base;\n')
-    expect(once.content).toBe("@import '@kerdosui/tokens/css';\n@tailwind base;\n")
-    expect(patchCss(once.content).changed).toBe(false)
+describe('tailwindMajor', () => {
+  it('reads the major version from a range', () => {
+    expect(tailwindMajor('^4.1.0')).toBe(4)
+    expect(tailwindMajor('~3.4.1')).toBe(3)
+    expect(tailwindMajor('>=4')).toBe(4)
+    expect(tailwindMajor('4.3.5')).toBe(4)
+    expect(tailwindMajor('latest')).toBeUndefined()
+    expect(tailwindMajor('workspace:*')).toBeUndefined()
+    expect(tailwindMajor(undefined)).toBeUndefined()
+  })
+})
+
+describe('templates', () => {
+  it('resolves names and aliases', () => {
+    expect(findTemplate('next')?.name).toBe('next')
+    expect(findTemplate('Next.js')?.name).toBe('next')
+    expect(findTemplate('react')?.name).toBe('vite')
+    expect(findTemplate('remix')?.name).toBe('react-router')
+    expect(findTemplate('astro')?.name).toBe('astro')
+    expect(findTemplate('vue')).toBeUndefined()
+  })
+
+  it('makes valid package names from folder names', () => {
+    expect(packageName('My App')).toBe('my-app')
+    expect(packageName('--weird__')).toBe('weird')
+    expect(packageName('...')).toBe('kerdos-app')
+  })
+
+  it.each(TEMPLATES.map((t) => [t.name, t] as const))('%s has Tailwind 4, an @/* alias and the starter page', (_, template) => {
+    const files = template.files({ name: 'demo' })
+    const pkg = JSON.parse(files['package.json'])
+    expect(pkg.name).toBe('demo')
+    const deps = { ...pkg.dependencies, ...pkg.devDependencies }
+    expect(tailwindMajor(deps.tailwindcss)).toBe(4)
+    expect(deps.react).toMatch(/\^19/)
+    expect(deps[template.name === 'next' ? '@tailwindcss/turbopack' : '@tailwindcss/vite']).toBeTruthy()
+    expect(pkg.scripts[template.devScript]).toBeTruthy()
+
+    const tsconfig = JSON.parse(files['tsconfig.json'])
+    expect(Object.keys(tsconfig.compilerOptions.paths)).toEqual(['@/*'])
+
+    const css = Object.keys(files).filter((f) => f.endsWith('.css'))
+    expect(css).toHaveLength(1)
+    expect(files[css[0]]).toContain("@import 'tailwindcss'")
+
+    const starter = Object.keys(files).find((f) => f.endsWith('components/starter.tsx'))!
+    expect(starter).toBeTruthy()
+    for (const name of STARTER_COMPONENTS) expect(files[starter]).toContain(`@/components/ui/${name}`)
+    // The provider is wired in somewhere
+    expect(Object.values(files).some((c) => c.includes('<KerdosProvider>'))).toBe(true)
+  })
+
+  it('adds registry dependencies to package.json without replacing pinned ones', () => {
+    const result = JSON.parse(withDependencies('{"dependencies":{"react":"^19.0.0","clsx":"2.0.0"}}', ['clsx@^2.1.0', '@radix-ui/react-slot@^1.0.2', 'lucide-react']))
+    expect(result.dependencies).toEqual({ '@radix-ui/react-slot': '^1.0.2', clsx: '2.0.0', 'lucide-react': 'latest', react: '^19.0.0' })
   })
 })
 

@@ -96,7 +96,7 @@ export default function DashboardShell() {
           <h2 className="text-lg font-semibold">{active}</h2>
           <Input type="search" placeholder="Search..." aria-label="Search" className="ml-auto h-9 max-w-[220px]" />
           <DropdownMenu>
-            <DropdownMenuTrigger className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="AL account menu">
+            <DropdownMenuTrigger className="rounded-full focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring" aria-label="AL account menu">
               <Avatar size="sm">
                 <AvatarFallback>AL</AvatarFallback>
               </Avatar>

@@ -63,7 +63,7 @@ export const StatCard = React.forwardRef<HTMLDivElement, StatCardProps>(
     return (
       <div
         ref={ref}
-        className={cn('rounded-lg border bg-card p-5 text-card-foreground shadow-sm', className)}
+        className={cn('rounded-lg border bg-card p-5 text-card-foreground shadow-xs', className)}
         {...props}
       >
         <div className="flex items-start justify-between gap-2">

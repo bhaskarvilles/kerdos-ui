@@ -1,5 +1,5 @@
-export const PRESET_MODULE = '@kerdosui/tokens/tailwind'
-export const CSS_IMPORT = "@import '@kerdosui/tokens/css';"
+export const THEME_IMPORT = "@import '@kerdosui/tokens/theme.css';"
+export const TAILWIND_IMPORT = "@import 'tailwindcss';"
 
 export interface PatchResult {
   content: string
@@ -9,42 +9,34 @@ export interface PatchResult {
   ok: boolean
 }
 
-/** Add the Kerdos preset to a tailwind.config file. Safe to run twice. */
-export function patchTailwindConfig(source: string): PatchResult {
-  if (source.includes(PRESET_MODULE)) return { content: source, changed: false, ok: true }
+const tailwindImport = /^[ \t]*@import\s+(?:url\(\s*)?["']tailwindcss(?:\/[^"']*)?["'][^;\n]*;?[ \t]*$/m
+const tailwindV3Directive = /^[ \t]*@tailwind\s+(base|components|utilities)\b/m
+// The pre-0.10 import of the bare token variables, which the theme now includes
+const legacyTokensImport = /^[ \t]*@import\s+["']@kerdosui\/tokens\/css["'];?[ \t]*\n?/m
+// Either of these already brings in the full theme
+const themeImport = /["']@kerdosui\/(?:tokens\/theme\.css|react\/css)["']/
 
-  const isEsm = /\bexport\s+default\b/.test(source) || /^\s*import\s/m.test(source)
-  const presetRef = isEsm ? 'kerdosPreset' : `require('${PRESET_MODULE}')`
-  let content = source
+/**
+ * Add the Kerdos theme to a Tailwind CSS 4 stylesheet, right after
+ * `@import 'tailwindcss'`. Adds that import too when the file has none.
+ * Replaces the pre-0.10 `@kerdosui/tokens/css` import. Safe to run twice.
+ */
+export function patchCss(source: string): PatchResult {
+  if (themeImport.test(source)) return { content: source, changed: false, ok: true }
+  if (tailwindV3Directive.test(source)) return { content: source, changed: false, ok: false }
 
-  const existing = /presets\s*:\s*\[/.exec(content)
-  if (existing) {
-    const at = existing.index + existing[0].length
-    content = `${content.slice(0, at)}${presetRef}, ${content.slice(at).replace(/^\s*(?=\S)/, '')}`
-  } else {
-    const opener =
-      /(?:module\.exports\s*=\s*|export\s+default\s+|(?:const|let|var)\s+\w+(?:\s*:\s*[\w.<>]+)?\s*=\s*)\{/.exec(content)
-    if (!opener) return { content: source, changed: false, ok: false }
-    const at = opener.index + opener[0].length
-    content = `${content.slice(0, at)}\n  presets: [${presetRef}],${content.slice(at)}`
+  const content = source.replace(legacyTokensImport, '')
+  const match = tailwindImport.exec(content)
+  if (match) {
+    const at = match.index + match[0].length
+    return { content: `${content.slice(0, at)}\n${THEME_IMPORT}${content.slice(at)}`, changed: true, ok: true }
   }
-
-  if (isEsm) {
-    const imports = [...content.matchAll(/^import\s.+$/gm)]
-    const line = `import kerdosPreset from '${PRESET_MODULE}'`
-    if (imports.length) {
-      const last = imports[imports.length - 1]
-      const at = (last.index ?? 0) + last[0].length
-      content = `${content.slice(0, at)}\n${line}${content.slice(at)}`
-    } else {
-      content = `${line}\n${content}`
-    }
-  }
-  return { content, changed: true, ok: true }
+  return { content: `${TAILWIND_IMPORT}\n${THEME_IMPORT}\n${content}`, changed: true, ok: true }
 }
 
-/** Add the token CSS import to the top of a stylesheet. Safe to run twice. */
-export function patchCss(source: string): PatchResult {
-  if (source.includes('@kerdosui/tokens/css')) return { content: source, changed: false, ok: true }
-  return { content: `${CSS_IMPORT}\n${source}`, changed: true, ok: true }
+/** The major version in a dependency range such as "^4.1.0", or undefined for tags like "latest" */
+export function tailwindMajor(range: string | undefined): number | undefined {
+  if (!range) return undefined
+  const match = /\d+/.exec(range.replace(/^npm:tailwindcss@/, ''))
+  return match ? Number(match[0]) : undefined
 }

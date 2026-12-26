@@ -183,7 +183,7 @@ export const PromptInput = React.forwardRef<HTMLFormElement, PromptInputProps>(
             submit()
           }}
           className={cn(
-            'flex w-full flex-col rounded-xl border bg-background p-2 shadow-sm transition-colors focus-within:ring-2 focus-within:ring-ring',
+            'flex w-full flex-col rounded-xl border bg-background p-2 shadow-xs transition-colors focus-within:ring-2 focus-within:ring-ring',
             disabled && 'opacity-60',
             className
           )}
@@ -252,7 +252,7 @@ export const PromptInputTextarea = React.forwardRef<HTMLTextAreaElement, PromptI
           }
         }}
         className={cn(
-          'w-full resize-none bg-transparent px-2 py-1.5 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed',
+          'w-full resize-none bg-transparent px-2 py-1.5 text-sm outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed',
           className
         )}
         {...props}

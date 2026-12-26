@@ -3,19 +3,24 @@
 Add [Kerdos UI](https://ui.kerdos.in) components to your project as source code.
 
 ```bash
+# New project: Next.js, Vite, React Router or Astro
+npx kerdos@latest create my-app
+
+# Existing project
 npx kerdos@latest init
 npx kerdos@latest add button card dialog
 ```
 
 `kerdos` is the short name for this package. `npx @kerdosui/cli@latest ...` does exactly the same thing, and both are released together at the same version.
 
-The command is `kerdos` once installed. It works with Next.js, Vite and Remix, and needs Node 18+, React 18 and Tailwind CSS 3.4.
+The command is `kerdos` once installed. It works with Next.js, Vite, React Router (and Remix) and Astro, and needs Node 18+, React 18 or 19 and Tailwind CSS 4. For Tailwind CSS 3 projects, use `kerdos@0.9`.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `kerdos init` | Detects your setup, writes `kerdos.json`, adds the Tailwind preset and theme CSS, and copies the core files. |
+| `kerdos create [dir]` | Writes a starter project with Tailwind CSS 4 and the theme set up, installs it, and adds a few components. `--template next\|vite\|react-router\|astro`. |
+| `kerdos init` | Detects your setup, writes `kerdos.json`, adds the theme to your global CSS, and copies the core files. In an empty folder it offers to create a project. |
 | `kerdos add [names...]` | Copies components, blocks and the items they depend on, and installs their npm packages. Opens a picker with no names. `--all` adds every component. |
 | `kerdos list` | Lists the registry. `--json` for scripts. |
 | `kerdos diff [components...]` | Shows how installed files differ from the registry. |

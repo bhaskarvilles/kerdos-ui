@@ -29,7 +29,7 @@ export const InputGroup = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
       role="group"
       data-slot="input-group"
       className={cn(
-        'relative flex w-full items-center rounded-md border border-input bg-transparent shadow-sm transition-colors',
+        'relative flex w-full items-center rounded-md border border-input bg-transparent shadow-xs transition-colors',
         'has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-ring',
         'has-[[data-slot=input-group-control][aria-invalid=true]]:border-destructive',
         'has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:opacity-50',
@@ -105,7 +105,7 @@ export const InputGroupInput = React.forwardRef<HTMLInputElement, React.InputHTM
       ref={ref}
       data-slot="input-group-control"
       className={cn(
-        'h-full min-w-0 flex-1 bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed',
+        'h-full min-w-0 flex-1 bg-transparent px-3 py-2 text-sm outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed',
         className
       )}
       {...props}
@@ -121,7 +121,7 @@ export const InputGroupTextarea = React.forwardRef<HTMLTextAreaElement, React.Te
       ref={ref}
       data-slot="input-group-control"
       className={cn(
-        'min-h-[80px] w-full flex-1 resize-none bg-transparent px-3 py-2 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed',
+        'min-h-[80px] w-full flex-1 resize-none bg-transparent px-3 py-2 text-sm outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed',
         className
       )}
       {...props}

@@ -23,82 +23,76 @@ Kerdos UI is a production-grade React component library built on Radix UI primit
 
 ## ✨ Features
 
-- 🎨 **5 Built-in Themes** — Kerdos, Obsidian, Aurelius, Helios, Verdant
-- 🌓 **Dark Mode First** — Every theme has light/dark variants
-- ♿ **Accessible** — Built on Radix UI with WCAG 2.1 AA compliance
-- 🎭 **60+ Components** — From basics to advanced (DataTable, RichTextEditor, CommandPalette)
-- 🤖 **AI-Ready** — Components designed for AI interfaces (ChatBubble, PromptInput, StreamingText)
-- 🚀 **Copy-Paste Friendly** — CLI tool to add components directly to your project
-- 📦 **Tree-Shakeable** — Only bundle what you use
-- 🎯 **TypeScript First** — Full type safety with excellent IntelliSense
-- 🔧 **Customizable** — CVA variants exposed for easy extension
-- ⚡ **Fast** — Optimized bundle size and runtime performance
+- 🎨 **5 Built-in Themes** — Kerdos, Obsidian, Aurelius, Helios, Verdant, switchable at runtime
+- 🌓 **Light and Dark** — Every theme has both, with no flash on load (`ThemeScript`)
+- ♿ **Accessible** — Built on Radix UI. Token contrast is unit-tested against WCAG AA, and the docs run axe checks in CI
+- 🎭 **70+ Components** — From Button to DataTable, Calendar, Combobox, Carousel, Menubar, FileUpload and MultiSelect
+- 🤖 **AI Components** — Conversation, Message, PromptInput, Reasoning, CodeBlock, Suggestion, TypewriterText
+- 📊 **Charts and Blocks** — Recharts-based charts and full page layouts you can copy
+- 🚀 **CLI** — Create a project, or copy components into an existing one as editable source
+- 🌬️ **Tailwind CSS 4** — One CSS import, no config file
 
 ## 🚀 Quick Start
 
+### New project
+
 ```bash
-# Install the CLI
-npx kerdos init
+npx kerdos@latest create my-app
+```
 
-# Add components
-npx kerdos add button card dialog
+Pick Next.js, Vite, React Router or Astro. The CLI writes the project with Tailwind CSS 4 and the theme set up, installs it, and adds a few components to a starter page. Kerdos UI is a React library, so Vue, Svelte and Angular are not supported.
 
-# Or install the full package
+### Existing project: copy the source
+
+```bash
+npx kerdos@latest init
+npx kerdos@latest add button card dialog
+```
+
+### Existing project: use the package
+
+```bash
 npm install @kerdosui/react
 ```
 
-### Basic Usage
+Add the styles to your global stylesheet, after Tailwind:
 
-```tsx
-import { Button, Card, CardHeader, CardTitle, CardContent } from '@kerdosui/react'
-import '@kerdosui/react/css'
-
-function App() {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Welcome to Kerdos UI</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <Button>Get Started</Button>
-      </CardContent>
-    </Card>
-  )
-}
+```css
+@import 'tailwindcss';
+@import '@kerdosui/react/css';
 ```
 
-### With Theme Provider
+Then wrap your app and use the components:
 
 ```tsx
-import { KerdosProvider, Button, ThemeToggle } from '@kerdosui/react'
-import '@kerdosui/react/css'
+import { Button, Card, CardContent, CardHeader, CardTitle, KerdosProvider, ThemeToggle } from '@kerdosui/react'
 
-function App() {
+export function App() {
   return (
     <KerdosProvider defaultTheme="kerdos" defaultMode="dark">
-      <div className="p-8">
-        <ThemeToggle />
-        <Button>Click me</Button>
-      </div>
+      <ThemeToggle />
+      <Card>
+        <CardHeader>
+          <CardTitle>Welcome to Kerdos UI</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Button>Get Started</Button>
+        </CardContent>
+      </Card>
     </KerdosProvider>
   )
 }
 ```
 
-## 📦 Component Catalog
+Kerdos UI 0.10 and later need Tailwind CSS 4 and React 18 or 19. For Tailwind CSS 3, use version 0.9.
 
-### Foundation (v0.1.0)
-✅ Button • Badge • Avatar • Input • Textarea • Label • Checkbox • Switch • Progress • Separator • Skeleton • Spinner • Card • Dialog • Tabs • Alert • Tooltip
+## 📦 Components
 
-### Coming in v0.2.0
-🔜 Select • Slider • Radio Group • Dropdown Menu • Popover • Command • Accordion • Collapsible • Toast • Form • Table • Calendar • Date Picker
-
-### Advanced (v0.3.0+)
-🔜 DataTable • MultiSelect • RichTextEditor • CodeBlock • FileUpload • OTPInput • NumberInput • PhoneInput • ColorPicker • Timeline • Stepper • KanbanBoard • TreeView • VirtualList • CommandPalette • ChatBubble • PromptInput
+See the full list with live examples at **https://ui.kerdos.in/docs/components**.
 
 ## 🎨 Theming
 
-Kerdos UI includes 5 professionally designed themes:
+Kerdos UI includes 5 themes:
 
 | Theme | Description | Best For |
 |-------|-------------|----------|
@@ -111,13 +105,12 @@ Kerdos UI includes 5 professionally designed themes:
 ### Switch Themes
 
 ```tsx
-import { useKerdosTheme } from '@kerdosui/react'
+import { useKerdosTheme, type ThemeName } from '@kerdosui/react'
 
 function ThemeSwitcher() {
   const { theme, setTheme } = useKerdosTheme()
-  
   return (
-    <select value={theme} onChange={(e) => setTheme(e.target.value)}>
+    <select value={theme} onChange={(e) => setTheme(e.target.value as ThemeName)}>
       <option value="kerdos">Kerdos</option>
       <option value="obsidian">Obsidian</option>
       <option value="aurelius">Aurelius</option>
@@ -140,56 +133,32 @@ const customTheme = createKerdosTheme({
   radius: '0.75rem',
 })
 
-// Apply to root element
+// Apply to the root element
 Object.entries(customTheme).forEach(([key, value]) => {
   document.documentElement.style.setProperty(key, value)
 })
 ```
 
-## 🆚 Kerdos UI vs shadcn/ui
-
-| Feature | Kerdos UI | shadcn/ui |
-|---------|-----------|-----------|
-| Component Count | 60+ | ~40 |
-| Built-in Themes | 5 themes | 1 theme |
-| AI Components | ✅ ChatBubble, PromptInput, StreamingText | ❌ |
-| Advanced Components | ✅ DataTable, RichTextEditor, KanbanBoard | Limited |
-| Theme Switching | ✅ Runtime theme switching | Manual CSS |
-| CLI Power | ✅ Add, update, diff, eject | Add only |
-| Animation System | ✅ Framer Motion integration | CSS only |
-| TypeScript DX | ✅ Full variant types exported | Limited |
-
-**Both are excellent.** Choose Kerdos UI if you need more components, better theming, and AI-specific features. Choose shadcn/ui if you prefer maximum simplicity.
+Or build one visually at https://ui.kerdos.in/themes.
 
 ## 📚 Documentation
 
-Full documentation available at: **https://ui.kerdos.in**
+Full documentation: **https://ui.kerdos.in**
 
-- [Getting Started](https://ui.kerdos.in/docs/getting-started)
-- [Theming Guide](https://ui.kerdos.in/docs/theming)
-- [Component API](https://ui.kerdos.in/docs/components)
-- [CLI Reference](https://ui.kerdos.in/docs/cli)
+- [Installation](https://ui.kerdos.in/docs/installation)
+- [Theming](https://ui.kerdos.in/docs/theming)
+- [Components](https://ui.kerdos.in/docs/components)
+- [CLI](https://ui.kerdos.in/docs/cli)
 
-## 🛠️ CLI Commands
+## 🛠 CLI Commands
 
 ```bash
-# Initialize Kerdos UI in your project
-npx kerdos init
-
-# Add components
-npx kerdos add button card dialog
-
-# List all available components
-npx kerdos list
-
-# Update components
-npx kerdos update button
-
-# Show diff before updating
-npx kerdos diff button
-
-# Remove Kerdos UI (eject)
-npx kerdos eject
+npx kerdos create my-app        # New project (next, vite, react-router or astro)
+npx kerdos init                 # Set up Kerdos UI in an existing project
+npx kerdos add button card      # Copy components and what they depend on
+npx kerdos list                 # List everything in the registry
+npx kerdos diff button          # Show how your copy differs from the registry
+npx kerdos update button        # Replace your copy with the registry version
 ```
 
 ## 🏗️ Project Structure
