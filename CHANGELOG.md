@@ -5,6 +5,13 @@ All notable changes to Kerdos UI will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-12-26
+### Added
+- 12 new components: `ButtonGroup`, `InputGroup`, `InputOTP`, `Field`, `Empty`, `Item`, `NativeSelect`, `Combobox`, `Carousel` (with `CarouselDots`), `Resizable`, `Menubar` and `NavigationMenu`
+- New dependencies in `@kerdosui/react`: `@radix-ui/react-menubar`, `@radix-ui/react-navigation-menu`, `embla-carousel-react`, `react-resizable-panels` (v2)
+- Docs pages, examples, registry items, unit tests and Playwright/axe checks for all 12
+### Notes
+- `Item` and `ItemGroup` carry no ARIA roles by default. Pass `role="list"` / `role="listitem"` when you need list semantics.
 ## [0.8.0] - 2026-12-25
 
 ### Added
@@ -182,6 +189,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - MIT License
 
 [unreleased]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.8.0...HEAD
+[0.9.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.7.1...v0.8.0
 [0.7.1]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.6.0...v0.7.0

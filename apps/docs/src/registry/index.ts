@@ -2,12 +2,13 @@ import { ai } from './ai'
 import { charts } from './charts'
 import { core } from './core'
 import { data } from './data'
+import { primitives } from './primitives'
 import { foundation } from './foundation'
 import type { ComponentCategory, ComponentDoc } from './types'
 
 export type { ComponentDoc } from './types'
 
-export const components: ComponentDoc[] = [...foundation, ...core, ...data, ...charts, ...ai].sort((a, b) =>
+export const components: ComponentDoc[] = [...foundation, ...core, ...data, ...primitives, ...charts, ...ai].sort((a, b) =>
   a.title.localeCompare(b.title)
 )
 
