@@ -82,3 +82,18 @@ export * from './stat-card'
 // Advanced Components
 export * from './copy-button'
 export * from './theme-toggle'
+// AI elements
+export * from './attachment'
+export * from './chain-of-thought'
+export * from './checkpoint'
+export * from './confirmation'
+export * from './model-selector'
+export * from './plan'
+export * from './shimmer'
+export * from './sources'
+export * from './terminal'
+export * from './token-usage'
+export * from './tool'
+// Trees
+export * from './file-tree'
+export * from './tree-view'

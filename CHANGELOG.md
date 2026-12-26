@@ -5,6 +5,17 @@ All notable changes to Kerdos UI will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.0] - 2026-12-26
+### Added
+- AI elements: `Tool` (tool calls with status, arguments and result), `Plan` (a checklist with "2 of 5" progress), `ChainOfThought`, `Sources` and `InlineCitation`, `Confirmation` (approve or reject an agent action), `TokenUsage` (context window ring, breakdown and cost), `ModelSelector` (searchable, grouped by provider), `Terminal` (ANSI colors, auto-scroll, copy, clear), `Attachment`, `Checkpoint` and `Shimmer`
+- `TreeView`: the WAI-ARIA tree pattern with roving focus, arrow keys, Home/End, `*`, type-ahead, and none, single or multiple selection (Space, Shift ranges, Ctrl+A), controlled or uncontrolled
+- `FileTree`: a file explorer on `TreeView` with path ids, folders first and file-type icons
+- Helpers: `parseAnsi`, `stripAnsi`, `formatToolValue`, `formatTokens`, `sourceHost`, `flattenTree`, `toTreeNodes`, `fileIcon`
+- Docs pages, examples and registry items for all 14, 29 unit tests, 6 Playwright flows, and axe checks on every new page in light and dark
+### Notes
+- `InlineCitation` uses a popover rather than a hover card, so citations open from the keyboard and on touch screens.
+- `Confirmation` keeps its status message in the page and moves focus to it after a decision, because the buttons it replaces are removed.
+- `TreeView` renders one flat list with `aria-level`, `aria-posinset` and `aria-setsize`, so each item's accessible name is only its own label.
 ## [0.10.0] - 2026-12-26
 ### Breaking
 - Kerdos UI now targets Tailwind CSS 4. The Tailwind preset (`@kerdosui/tokens/tailwind`, `@kerdosui/react/tailwind`) is gone, along with `tailwind.config.js` setup. Projects on Tailwind CSS 3 can stay on 0.9.
@@ -207,6 +218,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - MIT License
 
 [unreleased]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.8.0...HEAD
+[0.11.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/bhaskarvilles/kerdos-ui/compare/v0.7.1...v0.8.0
